@@ -82,7 +82,7 @@ if (screening) {
         </div>
         <div class="projector">
             <video tabindex="0" playsinline disablepictureinpicture preload="none"></video>
-            <span class="film-error" role="status" hidden>影片加载失败，点选上方影片重试</span>
+            <button class="film-error" hidden>影片加载失败，点击重试</button>
         </div>
         <div class="film-deck">
             <button class="play-toggle" aria-label="播放">
@@ -107,6 +107,7 @@ if (screening) {
     let current
     let light
     let manual
+    let retryTimer
     let fallbackTimer
     let stalls
 
@@ -192,12 +193,19 @@ if (screening) {
     }
     film.onplay = film.onpause = film.onended = playback
     function stopLoading() {
+        clearTimeout(retryTimer)
         clearTimeout(fallbackTimer)
+        if (!film.error) filmError.hidden = true
         screening.classList.remove('loading')
     }
     film.onwaiting = () => {
         if (!screening.open || film.paused) return
         screening.classList.add('loading')
+        clearTimeout(retryTimer)
+        retryTimer = setTimeout(() => {
+            filmError.textContent = '网络较慢，点击重试'
+            filmError.hidden = false
+        },12000)
         if (light || manual || film.seeking) return
         // A slow first byte or repeated stalls can justify a smaller transfer.
         clearTimeout(fallbackTimer)
@@ -210,8 +218,10 @@ if (screening) {
     film.onerror = () => {
         if (!screening.open) return
         stopLoading()
+        filmError.textContent = '影片加载失败，点击重试'
         filmError.hidden = false
     }
+    filmError.onclick = () => showFilm(current,film.currentTime)
     film.onclick = play.onclick = () => {
         if (film.error) showFilm(current)
         else if (film.paused) playFilm()
@@ -221,6 +231,12 @@ if (screening) {
         if (event.key !== ' ' && event.key !== 'Enter') return
         event.preventDefault()
         if (!event.repeat) play.click()
+    }
+    function preferLight() {
+        if (site.isStill() || connection?.saveData) return true
+        if (connection?.downlink < 1.25 || ['slow-2g','2g','3g'].includes(connection?.effectiveType)) return true
+        // A very slow first page can cost another round trip if we start at HD.
+        return performance.getEntriesByType('navigation')[0]?.domContentLoadedEventStart > 5000
     }
     function switchQuality() {
         light = !light
@@ -234,7 +250,7 @@ if (screening) {
         const title = snow ? '雪团大冒险' : '四序令'
         if (!screening.open) {
             manual = false
-            light = site.isStill() || !!connection?.saveData || ['slow-2g','2g','3g'].includes(connection?.effectiveType)
+            light = preferLight()
             screening.classList.toggle('snow-film',snow)
             screening.querySelector('.film-title').textContent = title
             screening.setAttribute('aria-label',title+'视频')
@@ -243,7 +259,7 @@ if (screening) {
             syncCuts()
         }
         const src = filmPath((snow ? 'snow-' : '')+name+(light ? '-lite' : ''),snow)
-        if (film.getAttribute('src')===src && !film.error) {
+        if (film.getAttribute('src')===src && !film.error && filmError.hidden) {
             if (film.paused) playFilm()
             return
         }
