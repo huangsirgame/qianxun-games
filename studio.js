@@ -4,7 +4,7 @@ const flight=document.querySelector('#flight')
 const signature=document.querySelector('.signature')
 const about=document.querySelector('.statement')
 const cue=document.querySelector('.descend')
-let w,h,night
+let w,h,night,flow
 function sizeView() {
     const width=vista.clientWidth,height=vista.clientHeight
     const dark=document.documentElement.classList.contains('night')
@@ -18,7 +18,7 @@ function sizeView() {
         layer.height=Math.round(h*density)
         layer.getContext('2d').setTransform(density,0,0,density,0,0)
     }
-    drawCurrent(planes,w,h,night)
+    flow=drawCurrent(planes,w,h,night)
     refreshView()
 }
 
@@ -34,12 +34,13 @@ function camera(time,dt,dirty,still) {
     const ease=1-Math.exp(-dt*4)
     const small=portrait.matches
     const unit=Math.min(w,h*1.58)
-    const a=still?0:time
+    const a=time
+    flow(a)
     pointer.x=still?0:pointer.x+(aimX-pointer.x)*ease
     pointer.y=still?0:pointer.y+(aimY-pointer.y)*ease
     planes.forEach((canvas,i)=>{
-        const dx=pointer.x*(i*10+5)+Math.sin(a*.19+i)*i*7
-        const dy=pointer.y*(i*7+3)+Math.sin(a*.31+i)*i*8
+        const dx=pointer.x*(i*10+5)
+        const dy=pointer.y*(i*7+3)
         canvas.style.transform='translate3d('+dx+'px,'+(dy+(still?0:i*-.13*h*t))+'px,0) scale('+(1.1+(still?0:(.06+.38*i)*t))+')'
     })
     vista.style.setProperty('--deep',site.clamp((t-.17)*1.41))
@@ -165,3 +166,11 @@ sizeView()
 new ResizeObserver(sizeView).observe(vista)
 document.addEventListener('lightchange',sizeView)
 camera(0,0,true,site.isStill())
+
+for (const work of document.querySelectorAll('.work')) {
+    site.scene(work,(time,dt,dirty,still)=>{
+        const bounds=work.getBoundingClientRect()
+        const distance=(bounds.top*2+bounds.height-innerHeight)/(innerHeight+bounds.height)
+        work.style.setProperty('--travel',still?0:distance.toFixed(4))
+    })
+}

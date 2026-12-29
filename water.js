@@ -37,63 +37,70 @@ function skyPainter(ctx,w,h,night) {
     ctx.restore()
 }
 
-// Each triplet is the centreline, plus local half-width in the transverse
-// direction. The two edges trade places at a fold in the fabric.
-function silk(ctx,w,h,path,palette,weight,seed) {
-    const grad=ctx.createLinearGradient(0,0,w,0)
-    palette.forEach((color,i)=>grad.addColorStop(i/(palette.length-1),color))
-    const u=Math.min(w/1500,h/870)
-    const n=path.length
-    const pts=new Float32Array(n*2)
-    function strand(t,k) {
-        ctx.beginPath()
-        for (let j=0;j<n;j++) {
-            const [x,y,dx,dy]=path[j]
-            const v=t*(1+.1*Math.sin(k+j+seed))+.09*Math.sin(j*2.8+t*4+seed)
-            pts[j*2]=(x+v*dx)*w
-            pts[j*2+1]=(y+v*dy)*h
-        }
-        ctx.moveTo(pts[0],pts[1])
-        for (let j=0;j<n*2-2;j+=2) {
-            const a=j>0?j-2:0
-            const b=Math.min(n*2-2,j+4)
-            ctx.bezierCurveTo(pts[j]+(pts[j+2]-pts[a])*.17,pts[j+1]+(pts[j+3]-pts[a+1])*.17,
-                pts[j+2]-(pts[b]-pts[j])*.17,pts[j+3]-(pts[b+1]-pts[j+1])*.17,pts[j+2],pts[j+3])
-        }
-    }
-    ctx.save()
-    ctx.globalCompositeOperation='lighter'
-    ctx.strokeStyle=grad
-    for(let i=0;i<220;i++) {
-        const t=(i/219)*2-1
-        const thread=i%11===0
-        const q=.03+Math.pow(Math.abs(t),4)*.033+.45*Math.exp(-18*Math.abs(t+.45))+.032*Math.sin(i*.1)**2
-        ctx.lineWidth=thread?.7*Math.max(u,.75):Math.max(.9,2.6*u)
-        ctx.globalAlpha=weight*(thread?.34:q)
-        strand(t,i*.004)
-        ctx.stroke()
-    }
-    for(let i=0;i<9;i++) {
-        const t=(i%2===0 ? 1:-1)*(.43+.097*i)
-        ctx.lineWidth=Math.max(.4,u*(i===1?1.34:.69))
-        ctx.globalAlpha=weight*(i===1?.95:.51)
-        strand(t,i*1.26)
-        ctx.stroke()
-    }
-    ctx.restore()
-}
+// Travelling waves share a 24 s period. The small ripples run faster than
+// their crests. Each ribbon rolls around its own centreline.
 function drawCurrent(planes,w,h,night) {
     const [sky,far,near]=planes.map(layer=>layer.getContext('2d'))
     skyPainter(sky,w,h,night)
     const cyan=night?['#4465e9','#5ca6ff','#e288cd','#ffc386','#655eff']:['#47a9c6','#62f2d6','#75cdcf','#ffe398','#4abdc3']
     const fine=night?['#5266cf','#6abaf5','#9c83fc','#fc94c7','#ffc875']:['#89e7f7','#43cab8','#b4e4c0','#3ad1cc','#83efee']
     const gold=night?['#956ae1','#f277bb','#ffffa7','#ffa876','#cdc9ff']:['#20aabc','#ffcf80','#ffebc7','#fff4ba','#5ad4d7']
-    // A second, distant current passes through the same point as the swallow.
-    silk(far,w,h,[[-.12,.21,0,.24],[.04,.34,.03,.166],[.15,.518,-.014,-.008],[.235,.674,-.025,-.082],[.398,.792,.09,-.11],[.54,.739,.012,-.06],[.74,.58,-.023,.047],[.907,.52,.05,.115],[1.2,.18,.02,-.06]],fine,.27,1)
-    silk(far,w,h,[[-.1,.9,.1,.1],[.095,.65,0,.04],[.188,.62,-.013,-.014],[.352,.727,.038,.039],[.512,.737,0,.066],[.777,.49,-.075,-.052],[.92,.24,-.042,.136],[1.17,.07,-.11,-.13]],gold,.135,4)
-    silk(near,w,h,[[-.1,.54,.08,.168],[.082,.585,-.025,.083],[.202,.728,-.019,-.039],[.39,.822,.014,-.081],[.586,.717,.064,.116],[.75,.65,-.006,-.022],[.87,.672,.06,-.083],[1.096,.82,.035,-.2]],cyan,.45,2)
-    silk(near,w,h,[[-.13,1.1,.12,.048],[.146,.811,.016,-.038],[.38,.754,-.044,.054],[.563,.753,.03,.019],[.687,.817,.04,.086],[.86,.84,.015,-.038],[1.1,.558,0,-.136]],fine,.29,1.84)
-    silk(near,w,h,[[-.18,.415,.02,.083],[.14,.69,.028,-.057],[.34,.813,-.027,.045],[.59,.704,.04,.005],[.74,.655,.0,-.028],[.92,.768,-.02,.036],[1.07,.93,-.02,.049]],gold,.12,5.7)
+    const tau=Math.PI*2
+    const scale=Math.max(.78,Math.min(w/1400,h/820))
+    const tall=Math.min(1,w/h)
+    const points=18
+    const step=w/(points-3)
+    const y=new Float32Array(points)
+    const span=new Float32Array(points)
+    const line=new Float32Array(points)
+    function ribbon(ctx,palette,weight,seed,rate,waves,depth,bend) {
+        const ink=ctx.createLinearGradient(0,0,w,0)
+        palette.forEach((color,i)=>ink.addColorStop(i/(palette.length-1),color))
+        return phase=>{
+            ctx.strokeStyle=ink
+            const turn=rate*phase-seed
+            for(let j=0;j<points;j++){
+                const x=(j-1)/(points-3)
+                const wave=x*tau*waves*(.55+.45*tall)-turn
+                const coast=(x-.5)**2*4
+                const warp=Math.sin(wave*1.85-.15*turn-phase+seed)
+                const lift=.749-bend*coast*(1.09-.14*tall)
+                y[j]=h*(lift+(.33+.67*tall)*depth*(.83*Math.sin(wave)+.3*warp+.17*Math.cos(x*7.7-phase+seed)))
+                span[j]=h*(.62+.38*tall)*(.069+.036*coast)*Math.sin(x*15-3*phase+seed+.33*warp)
+            }
+            for(let i=0;i<41;i++) {
+                const d=(i-20)/20
+                const filament=i%8===0
+                for(let j=0;j<points;j++){
+                    line[j]=y[j]+span[j]*(d+.12*Math.sin(j*.67+d*3+seed-phase*2))
+                }
+                ctx.beginPath()
+                ctx.moveTo(0,line[1])
+                for(let j=1;j<points-2;j++){
+                    ctx.bezierCurveTo((j-2/3)*step,line[j]+(line[j+1]-line[j-1])/6,
+                        (j-1/3)*step,line[j+1]-(line[j+2]-line[j])/6,j*step,line[j+1])
+                }
+                const hot=Math.exp(-14*Math.abs(d+.42))
+                ctx.globalAlpha=weight*(filament?.42:.043+hot*.52+Math.abs(d)*.009)
+                ctx.lineWidth=scale*(filament?.91:3.3+hot*.85)
+                ctx.stroke()
+            }
+        }
+    }
+    const streams=[
+        ribbon(far,fine,.57,.25,2,1.18,.112,.48),
+        ribbon(far,gold,.29,2.46,1,.90,.115,.29),
+        ribbon(near,cyan,.98,-1.4,3,1.33,.078,.084),
+        ribbon(near,fine,.66,2.8,2,1.28,.109,.02),
+        ribbon(near,gold,.28,1.17,2,1.49,.068,.07)
+    ]
+    far.globalCompositeOperation=near.globalCompositeOperation='lighter'
+    return time=>{
+        far.clearRect(0,0,w,h)
+        near.clearRect(0,0,w,h)
+        const phase=tau*(time%24)/24
+        for (const flow of streams) flow(phase)
+    }
 }
 function fourPoint(ctx,x,y,r,light) {
     ctx.save()

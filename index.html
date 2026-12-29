@@ -7,13 +7,14 @@
     <title>乾浔工作室 · Qianxun Games</title>
     <meta name="description" content="乾浔是一间独立游戏工作室。沿着归燕的航迹，走进《四序令》的二十四节气，跟着《雪团大冒险》的节拍滑进星海。">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <script src="site.js?v=journey1"></script>
-    <link rel="stylesheet" href="fonts/index.css?v=journey1">
-    <link rel="stylesheet" href="base.css?v=journey1">
-    <link rel="stylesheet" href="studio.css?v=journey1">
-    <script defer src="water.js?v=journey1"></script>
-    <script defer src="studio.js?v=journey1"></script>
-    <script defer src="weather.js?v=journey1"></script>
+    <script src="site.js?v=journey2"></script>
+    <link rel="stylesheet" href="fonts/index.css?v=journey2">
+    <link rel="stylesheet" href="base.css?v=journey2">
+    <link rel="stylesheet" href="studio.css?v=journey2">
+    <script defer src="film.js?v=journey2"></script>
+    <script defer src="water.js?v=journey2"></script>
+    <script defer src="studio.js?v=journey2"></script>
+    <script defer src="weather.js?v=journey2"></script>
 </head>
 <body class="index">
     <header>
@@ -67,22 +68,66 @@
             </section>
         </div>
         <section id="works" aria-label="游戏作品">
+            <svg class="star-path" viewBox="0 0 1440 1800" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M680 0C610 144 1285 26 1318 494S159 776 142 1320S968 1570 772 1800"/>
+                <path d="M686 0C620 153 1280 49 1300 492S130 782 126 1320S986 1570 790 1800"/>
+            </svg>
             <a class="work seasons-work" href="sixuling.html" aria-label="走进四序令">
-                <img class="world" src="art/key.webp" width="1837" height="856" loading="lazy" alt="">
-                <canvas class="weather" aria-hidden="true"></canvas>
-                <div class="cover">
-                    <h2>四序令</h2>
-                    <p>踏遍二十四节气，找回四季之轮。</p>
-                    <svg viewBox="0 0 48 18" aria-hidden="true" class="arrow"><path d="M1 9h44M37 1l9 8-9 8"/></svg>
+                <img class="wash" src="art/key.webp" loading="lazy" alt="">
+                <div class="spread">
+                    <div class="cover">
+                        <div class="edition"><span>01</span>国风动作冒险</div>
+                        <h2>四序令<img alt="" src="art/seal.webp" loading="lazy"></h2>
+                        <p>春挽弓，夏引雷，秋挥刀，冬出拳。<br>踏遍二十四节气，寻回四季之轮。</p>
+                        <span class="enter">进入作品 <svg viewBox="0 0 48 18" aria-hidden="true"><path d="M0 9C35 8 38 8 39 0Q40 8 48 9Q40 10 39 18C38 10 35 10 0 9Z"/></svg></span>
+                    </div>
+                    <div class="exhibit" aria-hidden="true">
+                        <svg class="orbit" viewBox="0 0 600 600" aria-hidden="true">
+                            <circle cx="300" cy="300" r="281"/>
+                            <circle cx="300" cy="300" r="289" stroke-dasharray="2 9"/>
+                            <path d="M21 283A279 279 0 0 1 302 21A275 275 0 0 0 21 283Z"/>
+                            <path class="beacon" d="M425 26Q427 47 444 49Q428 50 425 71Q422 51 406 49Q422 47 425 26Z"/>
+                        </svg>
+                        <div class="moon">
+                            <img class="world" src="art/key.webp" loading="lazy" alt="">
+                        </div>
+                        <canvas class="weather"></canvas>
+                        <figure class="moving">
+                            <img src="art/play-2.webp" alt="" loading="lazy">
+                            <video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-preview="autumn"></video>
+                        </figure>
+                    </div>
                 </div>
             </a>
-            <a class="work snow-work" href="snowball.html" aria-label="走进雪团大冒险">
-                <img class="world" src="art/snow-descent.webp" width="948" height="1659" loading="lazy" alt="">
-                <canvas class="weather" aria-hidden="true"></canvas>
-                <div class="cover">
-                    <h2><img src="art/snow-logo.png" alt="雪团大冒险" loading="lazy"></h2>
-                    <p>踩着鼓点，从雪镇滚进星海。</p>
-                    <svg viewBox="0 0 48 18" aria-hidden="true" class="arrow"><path d="M1 9h44M37 1l9 8-9 8"/></svg>
+            <a class="passage" href="#snow" aria-label="向下看雪团大冒险">
+                <img src="art/snow-descent.webp" alt="" loading="lazy">
+                <span>02</span>雪团大冒险
+            </a>
+            <a id="snow" class="work snow-work" href="snowball.html" aria-label="走进雪团大冒险">
+                <img class="wash" src="art/snow-aurora.jpg" loading="lazy" alt="">
+                <div class="spread">
+                    <div class="cover">
+                        <div class="edition"><span>02</span>音乐跑酷</div>
+                        <h2><img src="art/snow-logo.png" alt="雪团大冒险" loading="lazy" width="552" height="368"></h2>
+                        <p>跟着鼓点，接住下一朵雪花。<br>穿过极光，从雪镇一路滚进星海。</p>
+                        <span class="enter">进入作品 <svg viewBox="0 0 48 18" aria-hidden="true"><path d="M0 9C35 8 38 8 39 0Q40 8 48 9Q40 10 39 18C38 10 35 10 0 9Z"/></svg></span>
+                    </div>
+                    <div class="exhibit" aria-hidden="true">
+                        <svg class="orbit" viewBox="0 0 600 600" aria-hidden="true">
+                            <circle cx="300" cy="300" r="281"/>
+                            <circle cx="300" cy="300" r="289" stroke-dasharray="2 9"/>
+                            <path d="M21 283A279 279 0 0 1 302 21A275 275 0 0 0 21 283Z"/>
+                            <path class="beacon" d="M425 26Q427 47 444 49Q428 50 425 71Q422 51 406 49Q422 47 425 26Z"/>
+                        </svg>
+                        <div class="moon">
+                            <img class="world" src="art/snow-descent.webp" loading="lazy" alt="">
+                        </div>
+                        <canvas class="weather"></canvas>
+                        <figure class="moving">
+                            <img src="art/snow-run.webp" alt="" loading="lazy">
+                            <video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-preview="drift"></video>
+                        </figure>
+                    </div>
                 </div>
             </a>
         </section>
