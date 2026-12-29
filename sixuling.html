@@ -7,15 +7,15 @@
     <title>四序令 · 乾浔工作室</title>
     <meta name="description" content="从古树镇出发，随四位旅人踏遍二十四节气。春日挽弓，盛夏引雷，入秋挥刀，落雪出拳，寻回四季之轮。">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <script src="site.js?v=edict4"></script>
-    <link rel="stylesheet" href="fonts/sixuling.css?v=edict3">
-    <link rel="stylesheet" href="base.css?v=edict4">
-    <link rel="stylesheet" href="game.css?v=edict3">
-    <link rel="stylesheet" href="film.css?v=journey1">
-    <script defer src="film.js?v=journey1"></script>
-    <script defer src="weather.js?v=journey1"></script>
-    <script defer src="strike.js?v=journey1"></script>
-    <script defer src="game.js?v=journey1"></script>
+    <script src="site.js?v=stream1"></script>
+    <link rel="stylesheet" href="fonts/sixuling.css?v=stream1">
+    <link rel="stylesheet" href="base.css?v=stream1">
+    <link rel="stylesheet" href="game.css?v=stream1">
+    <link rel="stylesheet" href="film.css?v=stream1">
+    <script defer src="film.js?v=stream1"></script>
+    <script defer src="weather.js?v=stream1"></script>
+    <script defer src="strike.js?v=stream1"></script>
+    <script defer src="game.js?v=stream1"></script>
 </head>
 <body class="sixuling">
     <header>
@@ -56,12 +56,15 @@
                     <h1 id="title"><img src="art/sixuling-logo.webp" alt="四序令" width="1280" height="720" fetchpriority="high"></h1>
                     <div class="motto"><img src="art/sixuling-motto.webp" alt="一令动四序·万物再逢春" width="1200" height="400" fetchpriority="high"></div>
                 </div>
-                <button data-watch="trailer" class="play-film" aria-haspopup="dialog"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="m18 14 12 8-12 8Z"/></svg>观看宣传片</button>
+                <div class="watch">
+                    <button data-watch="trailer" class="play-film" aria-haspopup="dialog"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="m18 14 12 8-12 8Z"/></svg>观看宣传片</button>
+                    <button data-watch="gameplay" class="replay" aria-haspopup="dialog"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="5" width="24" height="18" rx="4"/><path d="M6 11h16M6 17h16M9 5v6m5-6v6m5-6v6M9 17v6m5-6v6m5-6v6"/></svg>实机录屏</button>
+                </div>
             </div>
-            <a class="descend" href="#seasons" aria-label="继续向下浏览"><span>向下探索</span><svg viewBox="0 0 34 33" aria-hidden="true"><path d="M17 0v30M9 22l8 8 8-8"/></svg></a>
+            <a class="descend" href="#seasons" aria-label="继续向下浏览"><span>向下探索</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13.6 8 15 10 23 12C15 13.4 13.5 15.4 12 24C10.3 15.6 9 13.5 1 12C8.8 10.3 10.5 7.8 12 0Z"/></svg></a>
         </section>
-        <div id="seasons" aria-label="四季行卷" data-header="ink">
-            <section class="chapter spring" aria-labelledby="place-0">
+        <div id="seasons" role="region" aria-label="四季行卷" data-header="ink">
+            <section class="chapter spring" data-defer aria-labelledby="place-0">
                 <div class="paint" aria-hidden="true">
                     <img src="art/term-0.webp" loading="lazy" alt="">
                 </div>
@@ -71,7 +74,14 @@
                         <span class="school">春日挽弓<i></i>桃弓精灵</span>
                         <h2 id="place-0">桃源春渡</h2>
                         <p>跃过树根，回身连射。等追兵排成一线，再拉满弓弦。</p>
-                        <div class="terms" aria-label="春季节气"><span>立春</span><span>雨水</span><span>惊蛰</span><span>春分</span><span>清明</span><span>谷雨</span></div>
+                        <div class="terms" role="group" aria-label="春季节气">
+                            <button type="button" aria-pressed="true">立春</button>
+                            <button type="button" aria-pressed="false">雨水</button>
+                            <button type="button" aria-pressed="false">惊蛰</button>
+                            <button type="button" aria-pressed="false">春分</button>
+                            <button type="button" aria-pressed="false">清明</button>
+                            <button type="button" aria-pressed="false">谷雨</button>
+                        </div>
                     </div>
                     <div class="vista">
                         <figure class="sample">
@@ -79,13 +89,13 @@
                             <video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-preview="spring"></video>
                         </figure>
                         <div class="stage" aria-hidden="true">
-                            <div class="model" style="background-image:url(art/actor-0.webp)"></div>
+                            <div class="model" style="--skin:url(art/actor-0.webp)"></div>
                             <canvas width="800" height="600" class="strike"></canvas>
                         </div>
                     </div>
                 </div>
             </section>
-            <section class="chapter summer" aria-labelledby="place-1">
+            <section class="chapter summer" data-defer aria-labelledby="place-1">
                 <div class="paint" aria-hidden="true">
                     <img src="art/term-6.webp" loading="lazy" alt="">
                 </div>
@@ -95,7 +105,14 @@
                         <span class="school">盛夏引雷<i></i>紫衣道姑</span>
                         <h2 id="place-1">碧涧飞瀑</h2>
                         <p>沿水声探入瀑布背后。拂尘一转，雷光在敌人之间跳跃。</p>
-                        <div class="terms" aria-label="盛季节气"><span>立夏</span><span>小满</span><span>芒种</span><span>夏至</span><span>小暑</span><span>大暑</span></div>
+                        <div class="terms" role="group" aria-label="盛季节气">
+                            <button type="button" aria-pressed="true">立夏</button>
+                            <button type="button" aria-pressed="false">小满</button>
+                            <button type="button" aria-pressed="false">芒种</button>
+                            <button type="button" aria-pressed="false">夏至</button>
+                            <button type="button" aria-pressed="false">小暑</button>
+                            <button type="button" aria-pressed="false">大暑</button>
+                        </div>
                     </div>
                     <div class="vista">
                         <figure class="sample">
@@ -103,13 +120,13 @@
                             <video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-preview="summer"></video>
                         </figure>
                         <div class="stage" aria-hidden="true">
-                            <div class="model" style="background-image:url(art/actor-1.webp)"></div>
+                            <div class="model" style="--skin:url(art/actor-1.webp)"></div>
                             <canvas width="800" height="600" class="strike"></canvas>
                         </div>
                     </div>
                 </div>
             </section>
-            <section class="chapter autumn" aria-labelledby="place-2">
+            <section class="chapter autumn" data-defer aria-labelledby="place-2">
                 <div class="paint" aria-hidden="true">
                     <img src="art/term-12.webp" loading="lazy" alt="">
                 </div>
@@ -119,7 +136,14 @@
                         <span class="school">入秋挥刀<i></i>白衣旅人</span>
                         <h2 id="place-2">枫溪暮鼓</h2>
                         <p>枫叶落上石阶。横斩开路，纵斩压下，最后一步送出直刺。</p>
-                        <div class="terms" aria-label="入季节气"><span>立秋</span><span>处暑</span><span>白露</span><span>秋分</span><span>寒露</span><span>霜降</span></div>
+                        <div class="terms" role="group" aria-label="入季节气">
+                            <button type="button" aria-pressed="true">立秋</button>
+                            <button type="button" aria-pressed="false">处暑</button>
+                            <button type="button" aria-pressed="false">白露</button>
+                            <button type="button" aria-pressed="false">秋分</button>
+                            <button type="button" aria-pressed="false">寒露</button>
+                            <button type="button" aria-pressed="false">霜降</button>
+                        </div>
                     </div>
                     <div class="vista">
                         <figure class="sample">
@@ -127,13 +151,13 @@
                             <video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-preview="autumn"></video>
                         </figure>
                         <div class="stage" aria-hidden="true">
-                            <div class="model" style="background-image:url(art/actor-2.webp)"></div>
+                            <div class="model" style="--skin:url(art/actor-2.webp)"></div>
                             <canvas width="800" height="600" class="strike"></canvas>
                         </div>
                     </div>
                 </div>
             </section>
-            <section class="chapter winter" aria-labelledby="place-3">
+            <section class="chapter winter" data-defer aria-labelledby="place-3">
                 <div class="paint" aria-hidden="true">
                     <img src="art/term-18.webp" loading="lazy" alt="">
                 </div>
@@ -143,7 +167,14 @@
                         <span class="school">落雪出拳<i></i>雪岭武僧</span>
                         <h2 id="place-3">雪岭星河</h2>
                         <p>等对手踏上冰面。先用连拳逼退它，再跃起砸下双拳。</p>
-                        <div class="terms" aria-label="落季节气"><span>立冬</span><span>小雪</span><span>大雪</span><span>冬至</span><span>小寒</span><span>大寒</span></div>
+                        <div class="terms" role="group" aria-label="落季节气">
+                            <button type="button" aria-pressed="true">立冬</button>
+                            <button type="button" aria-pressed="false">小雪</button>
+                            <button type="button" aria-pressed="false">大雪</button>
+                            <button type="button" aria-pressed="false">冬至</button>
+                            <button type="button" aria-pressed="false">小寒</button>
+                            <button type="button" aria-pressed="false">大寒</button>
+                        </div>
                     </div>
                     <div class="vista">
                         <figure class="sample">
@@ -151,15 +182,15 @@
                             <video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-preview="winter"></video>
                         </figure>
                         <div class="stage" aria-hidden="true">
-                            <div class="model" style="background-image:url(art/actor-3.webp)"></div>
+                            <div class="model" style="--skin:url(art/actor-3.webp)"></div>
                             <canvas width="800" height="600" class="strike"></canvas>
                         </div>
                     </div>
                 </div>
             </section>
         </div>
-        <section id="combat" aria-labelledby="route-title">
-            <img src="art/atlas.webp" loading="lazy" alt="书页上展开四季山河">
+        <section id="combat" data-defer aria-labelledby="route-title">
+            <img src="art/town-dusk.webp" width="1216" height="684" loading="lazy" alt="灯火初明的古树镇">
             <div>
                 <h2 id="route-title">四季，由你开卷</h2>
                 <p>从古树镇出发，任选一季启程。<br>循着灯火探入支路，找到藏在裂壁后的宝箱。<br>击败守将，为四季之轮寻回一片花叶。</p>
@@ -167,11 +198,14 @@
             </div>
             <canvas class="weather" data-kind="fire" aria-hidden="true"></canvas>
         </section>
-        <section id="notes" aria-labelledby="notes-title">
+        <section id="notes" data-defer aria-labelledby="notes-title">
             <h2 id="notes-title">开发手记</h2>
             <div class="entries">
                     <article>
-                        <figure><img src="art/before.webp" loading="lazy" alt="秋卷石阶的早期画面"><img class="fade" src="art/after.webp" loading="lazy" alt="调整后的石阶和山体"></figure>
+                        <div class="revision">
+                            <figure><img src="art/before.webp" loading="lazy" alt="秋卷石阶的早期画面"><figcaption>调整前</figcaption></figure>
+                            <figure><img src="art/after.webp" loading="lazy" alt="调整后的石阶和山体"><figcaption>调整后</figcaption></figure>
+                        </div>
                         <h3>一段石阶，来回跑了许多遍</h3>
                         <p>第一次上山，我让刀剑客停在半坡，才看清脚下的石板竟然悬着。补上山体，又觉得每一步都像翻墙。削薄石板，把最后几级埋进岩层，这回终于能抬头看一眼秋色。</p>
                     </article>
@@ -202,7 +236,7 @@
                     </article>
             </div>
         </section>
-        <section id="play" aria-label="四序令游戏主页">
+        <section id="play" data-defer aria-label="四序令游戏主页">
             <img src="art/lake.webp" alt="" loading="lazy">
             <canvas class="weather" data-kind="fire" aria-hidden="true"></canvas>
             <div>
@@ -210,14 +244,15 @@
                     <h2><img src="art/sixuling-logo.webp" alt="四序令" width="1280" height="720" loading="lazy"></h2>
                     <div class="motto"><img src="art/sixuling-motto.webp" alt="一令动四序·万物再逢春" width="1200" height="400" loading="lazy"></div>
                 </div>
-                <a class="to-game" href="https://www.taptap.cn/app/1213588" target="_blank" rel="noopener noreferrer">前往 TapTap <svg viewBox="0 0 48 18" aria-hidden="true" class="arrow"><path d="M1 9h44M37 1l9 8-9 8"/></svg></a>
+                <a class="to-game" href="https://www.taptap.cn/app/1213588" target="_blank" rel="noopener noreferrer">前往 TapTap</a>
             </div>
         </section>
     </main>
     <footer>
         <span>© 乾浔工作室 <span lang="en">Qianxun Games</span></span>
         <a href="sixuling-privacy.html">《四序令》隐私政策</a>
-        <a class="top" href="#intro" aria-label="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 8-8 8 8M12 4v17"/></svg></a>
+        <a class="next-game" href="snowball.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13.6 8 15 10 23 12C15 13.4 13.5 15.4 12 24C10.3 15.6 9 13.5 1 12C8.8 10.3 10.5 7.8 12 0Z"/></svg>雪团大冒险</a>
+        <a class="top" href="#intro" aria-label="回到顶部">回到顶部</a>
     </footer>
     <dialog id="screening" aria-label="四序令视频">
         <div class="film-bar">

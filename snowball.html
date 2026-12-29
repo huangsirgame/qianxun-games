@@ -7,13 +7,13 @@
     <title>雪团大冒险 · 乾浔工作室</title>
     <meta name="description" content="一根手指，沿着金线接住雪花。从无尽雪街滚入星海，和雪团一起挑战每天的九十秒雪道。">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <script src="site.js?v=journey1"></script>
-    <link rel="stylesheet" href="fonts/snowball.css?v=journey1">
-    <link rel="stylesheet" href="base.css?v=journey1">
-    <link rel="stylesheet" href="snow.css?v=journey1">
-    <link rel="stylesheet" href="film.css?v=journey1">
-    <script defer src="film.js?v=journey1"></script>
-    <script defer src="weather.js?v=journey1"></script>
+    <script src="site.js?v=stream1"></script>
+    <link rel="stylesheet" href="fonts/snowball.css?v=stream1">
+    <link rel="stylesheet" href="base.css?v=stream1">
+    <link rel="stylesheet" href="snow.css?v=stream1">
+    <link rel="stylesheet" href="film.css?v=stream1">
+    <script defer src="film.js?v=stream1"></script>
+    <script defer src="weather.js?v=stream1"></script>
 </head>
 <body class="snowball">
     <header>
@@ -49,19 +49,26 @@
             </picture>
             <canvas class="weather" aria-hidden="true"></canvas>
             <div class="snow-heading">
-                <h1 id="title"><span class="sr">雪团大冒险</span><img src="art/snow-logo.png" alt=""></h1>
+                <h1 id="title"><span class="sr">雪团大冒险</span><img src="art/snow-logo.png" width="552" height="368" alt=""></h1>
                 <p>跟着鼓点，一路滚进星海！</p>
-                <button data-watch="trailer" class="play-film" aria-haspopup="dialog"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="m18 14 12 8-12 8Z"/></svg>观看宣传片</button>
+                <div class="watch">
+                    <button data-watch="trailer" class="play-film" aria-haspopup="dialog"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="m18 14 12 8-12 8Z"/></svg>观看宣传片</button>
+                    <button data-watch="gameplay" class="replay" aria-haspopup="dialog"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="5" width="24" height="18" rx="4"/><path d="M6 11h16M6 17h16M9 5v6m5-6v6m5-6v6M9 17v6m5-6v6m5-6v6"/></svg>实机录屏</button>
+                </div>
             </div>
-            <a class="descend" href="#slope" aria-label="继续向下浏览"><span>向下探索</span><svg viewBox="0 0 34 33" aria-hidden="true"><path d="M17 0v30M9 22l8 8 8-8"/></svg></a>
+            <a class="descend" href="#slope" aria-label="继续向下浏览"><span>向下探索</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13.6 8 15 10 23 12C15 13.4 13.5 15.4 12 24C10.3 15.6 9 13.5 1 12C8.8 10.3 10.5 7.8 12 0Z"/></svg></a>
         </section>
-        <section id="slope" aria-label="雪道之旅" data-header="ink">
+        <section id="slope" data-defer aria-label="雪道之旅" data-header="ink">
+            <div class="overture">
+                <h2>雪道之旅</h2>
+                <p>手指左右滑，听着鼓点接雪花。</p>
+            </div>
             <figure class="pan">
                 <img src="art/snow-skyline.jpg" alt="沿雪道从雪镇滑向极光的雪团" loading="lazy">
                             <video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-preview="snowfall"></video>
             </figure>
         </section>
-        <section id="endless" class="track" aria-labelledby="endless-title">
+        <section id="endless" data-defer class="track" aria-labelledby="endless-title">
             <img class="route" src="art/snow-village.jpg" alt="" loading="lazy">
             <img class="route alt" src="art/snow-sunset.jpg" alt="" loading="lazy">
             <canvas class="weather" aria-hidden="true"></canvas>
@@ -77,7 +84,7 @@
                 </figure>
             </div>
         </section>
-        <section id="sprint" class="track" aria-labelledby="sprint-title">
+        <section id="sprint" data-defer class="track" aria-labelledby="sprint-title">
             <img class="route" src="art/snow-aurora.jpg" alt="" loading="lazy">
             <img class="route alt" src="art/snow-star.jpg" alt="" loading="lazy">
             <canvas class="weather" aria-hidden="true"></canvas>
@@ -94,7 +101,7 @@
                 </figure>
             </div>
         </section>
-        <section id="notes" aria-labelledby="notes-title">
+        <section id="notes" data-defer aria-labelledby="notes-title">
             <h2 id="notes-title">开发手记</h2>
             <div class="memo">
                 <article>
@@ -114,19 +121,21 @@
                 </article>
             </div>
         </section>
-        <section id="play" aria-label="雪团大冒险游戏主页">
+        <section id="play" data-defer aria-label="雪团大冒险游戏主页">
             <img src="art/snow-skyline.jpg" alt="" loading="lazy">
             <canvas class="weather" aria-hidden="true"></canvas>
             <div class="settle">
                 <div class="pal" aria-hidden="true"></div>
-                <a class="to-game" href="https://www.taptap.cn/app/1224469" target="_blank" rel="noopener noreferrer">前往 TapTap <svg viewBox="0 0 48 18" aria-hidden="true" class="arrow"><path d="M1 9h44M37 1l9 8-9 8"/></svg></a>
+                <img src="art/snow-logo.png" width="552" height="368" loading="lazy" alt="雪团大冒险">
+                <a class="to-game" href="https://www.taptap.cn/app/1224469" target="_blank" rel="noopener noreferrer">前往 TapTap</a>
             </div>
         </section>
     </main>
     <footer>
         <span>© 乾浔工作室 <span lang="en">Qianxun Games</span></span>
         <a href="sixuling-privacy.html">《四序令》隐私政策</a>
-        <a class="top" href="#intro" aria-label="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 8-8 8 8M12 4v17"/></svg></a>
+        <a class="next-game" href="sixuling.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13.6 8 15 10 23 12C15 13.4 13.5 15.4 12 24C10.3 15.6 9 13.5 1 12C8.8 10.3 10.5 7.8 12 0Z"/></svg>四序令</a>
+        <a class="top" href="#intro" aria-label="回到顶部">回到顶部</a>
     </footer>
     <dialog id="screening" aria-label="雪团大冒险视频">
         <div class="film-bar">

@@ -10,32 +10,46 @@ function frameOf(actor,frame) {
 
 // Use each fighter's original full frames, even when two scroll past together.
 document.querySelectorAll('.chapter').forEach((chapter,season) => {
-    const terms = chapter.querySelectorAll('.terms span')
+    const terms = chapter.querySelectorAll('.terms button')
     const painting = chapter.querySelector('.paint')
     const stage = chapter.querySelector('.stage')
     const pose = stage.querySelector('.model')
     const strikes = stageEffects(stage.querySelector('.strike'))
     const strikeLists = actions[season]
-    let selected = -1
+    let selected = 0
     let shown = 0
+    let manual = false
     function changeTerm(index) {
         if (index===selected) return
         selected = index
-        terms.forEach((term,n)=>term.classList.toggle('selected',index===n))
+        terms.forEach((term,n)=>term.setAttribute('aria-pressed',String(index===n)))
         if (index===shown) return
-        const previous = painting.lastElementChild
         const next = new Image()
         next.alt = ''
-        next.style.opacity = 0
         next.src = 'art/term-'+(season*6+index)+'.webp'
         next.decode().then(()=>{
             if (selected!==index) return
             shown = index
-            painting.append(next)
-            next.ontransitionend = () => previous.remove()
-            requestAnimationFrame(()=>requestAnimationFrame(()=>next.style.opacity=1))
-        }).catch(()=>{})
+            const previous = painting.lastElementChild
+            painting.replaceChildren(previous,next)
+            if (site.isStill() || !next.animate) {
+                previous.remove()
+                return
+            }
+            const fade = next.animate([{opacity:0},{opacity:1}],{duration:1100,easing:'ease-out'})
+            fade.onfinish = () => previous.remove()
+        }).catch(()=>{
+            if (index!==selected) return
+            selected = shown
+            terms.forEach((term,n)=>term.setAttribute('aria-pressed',String(shown===n)))
+        })
     }
+    terms.forEach((button,index)=>{
+        button.onclick = () => {
+            manual = true
+            changeTerm(index)
+        }
+    })
     let lastFrame = -1
     let hitAt = -1
     const beats = season===2 ? 5 : 7
@@ -68,7 +82,7 @@ document.querySelectorAll('.chapter').forEach((chapter,season) => {
             strikes.clear()
             return
         }
-        changeTerm(Math.floor(time/5)%terms.length)
+        if (!manual) changeTerm(Math.floor(time/5)%terms.length)
         poseAt(time)
     },true)
 })

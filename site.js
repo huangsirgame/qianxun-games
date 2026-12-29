@@ -1,4 +1,4 @@
-// Apply motion and fullscreen preferences before the first layout on both pages.
+// Apply motion and fullscreen preferences before the first layout.
 const site = (() => {
     const root = document.documentElement
     const reduce = matchMedia('(prefers-reduced-motion: reduce)')
@@ -45,8 +45,29 @@ const site = (() => {
     // Anchor links should land before the deferred illustration scripts finish.
     const entry = location.hash
     if (entry) root.classList.add('locating')
-    document.addEventListener('readystatechange',() => {
-        for (const img of document.querySelectorAll('.motto img,.passage img')) {
+    document.addEventListener('DOMContentLoaded',() => {
+        // Let the browser discover off-screen artwork one section at a time.
+        const waiting = new Set(document.querySelectorAll('[data-defer]'))
+        function reveal(section) {
+            if (!waiting.delete(section)) return
+            section.removeAttribute('data-defer')
+        }
+        function revealNearby() {
+            if (!waiting.size) return
+            const margin = scrollY ? innerHeight*.64 : -1
+            for (const section of waiting) {
+                const {top,bottom} = section.getBoundingClientRect()
+                if (top>=innerHeight+margin || bottom<=-margin) continue
+                reveal(section)
+            }
+        }
+        document.addEventListener('click',e=>{
+            const hash = e.target.closest('a[href^="#"]')?.hash
+            if (!hash || !waiting.size) return
+            const target = document.getElementById(hash.slice(1))
+            reveal(waiting.has(target) ? target : target?.querySelector('[data-defer]'))
+        })
+        for (const img of document.querySelectorAll('.motto img')) {
             const reveal = () => img.parentElement.classList.add('illustrated')
             if (img.complete && img.naturalWidth) reveal()
             else img.addEventListener('load',reveal,{once:true})
@@ -58,21 +79,26 @@ const site = (() => {
         const destinations = [...header.querySelectorAll('nav a[href^="#"]')].map(link => ({
             link, section:document.getElementById(link.hash.slice(1))
         }))
+        const progress = document.createElement('div')
+        progress.className = 'progress'
+        progress.setAttribute('aria-hidden','true')
+        header.append(progress)
         const paper = [...document.querySelectorAll('[data-header="ink"]')]
         let current = destinations.find(item => item.link.hasAttribute('aria-current'))
-        let pending = false
 
         function updateNavigation() {
-            pending = false
+            revealNearby()
             const focusLine = innerHeight * .45
-            const atEnd = Math.ceil(scrollY + innerHeight) >= root.scrollHeight - 2
+            const limit = root.scrollHeight - innerHeight
+            const atEnd = Math.ceil(scrollY) >= limit - 2
             const next = atEnd ? destinations.at(-1) : destinations.filter(item =>
                 item.section.getBoundingClientRect().top <= focusLine).pop() || destinations[0]
             const ink = paper.some(section => {
                 const {top,bottom} = section.getBoundingClientRect()
-                const line = header.offsetHeight / 2
+                const line = header.offsetHeight + 1
                 return top <= line && bottom > line
             })
+            progress.style.transform = 'scaleX('+clamp(scrollY/Math.max(limit,1))+')'
             header.classList.toggle('ink',ink)
             header.classList.toggle('scrolled', scrollY > 35)
             if (current === next) return
@@ -81,21 +107,17 @@ const site = (() => {
             current = next
         }
 
-        function queueNavigation() {
-            if (pending) return
-            pending = true
-            requestAnimationFrame(updateNavigation)
-        }
         function menuState(open) {
             document.body.classList.toggle('menu-open', open)
             menu.setAttribute('aria-expanded', String(open))
             label(menu,open ? '收起导航' : '展开导航')
             for (const node of document.querySelectorAll('main,footer')) node.inert = open
             if (open) header.querySelector('nav a[aria-current]').focus({preventScroll:true})
+            document.dispatchEvent(new Event('motionchange'))
         }
         menu.onclick = () => menuState(!document.body.classList.contains('menu-open'))
         header.addEventListener('click',e => {
-            if (e.target.closest('a')) menuState(false)
+            if (e.target.closest('a') && document.body.classList.contains('menu-open')) menuState(false)
         })
         document.addEventListener('keydown',e => {
             if (e.key === 'Escape' && document.body.classList.contains('menu-open')) {
@@ -131,12 +153,11 @@ const site = (() => {
         motion.onclick = () => saveMotion(!isStill())
         reduce.onchange = () => saveMotion(reduce.matches)
         setStill(isStill())
-        addEventListener('scroll',queueNavigation,{passive:true})
-        addEventListener('resize',queueNavigation)
+        addEventListener('scroll',updateNavigation,{passive:true})
+        addEventListener('resize',updateNavigation)
         addEventListener('pageshow',e => {
             if (e.persisted) setStill(pausedAtStart())
-            queueNavigation()
-            requestAnimationFrame(() => root.classList.add('ready'))
+            updateNavigation()
         })
         if (entry) {
             requestAnimationFrame(async () => {
@@ -153,6 +174,7 @@ const site = (() => {
     },{once:true})
     // Native scroll controls the camera. Stop continuous draws outside the viewport.
     function scene(element,draw,continuous=false) {
+        const dialog = document.querySelector('dialog')
         let visible = false
         let request = 0
         let last = 0
@@ -167,7 +189,7 @@ const site = (() => {
         }
         function paint(now) {
             request = 0
-            if (!visible || document.hidden) return
+            if (!visible || document.hidden || dialog?.open || document.body.classList.contains('menu-open')) return
             const still = isStill()
             const repeat = continuous && !still
             if (repeat && !dirty && now-last<30) return queue()
@@ -180,13 +202,14 @@ const site = (() => {
             if (repeat || (moving && !still)) queue()
         }
         new IntersectionObserver(([entry])=>{
-            visible = entry.isIntersecting
+            visible = entry.isIntersecting && entry.intersectionRatio>0
             if (visible) update()
-        },{rootMargin:'80px 0px'}).observe(element)
+        },{threshold:.001}).observe(element)
         addEventListener('scroll',update,{passive:true})
         addEventListener('resize',update)
         addEventListener('pageshow',update)
         document.addEventListener('motionchange',update)
+        dialog?.addEventListener('close',update)
         document.addEventListener('visibilitychange',update)
         return update
     }
