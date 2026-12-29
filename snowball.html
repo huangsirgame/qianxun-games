@@ -7,22 +7,60 @@
     <title>雪团大冒险 · 乾浔工作室</title>
     <meta name="description" content="一根手指，沿着金线接住雪花。从无尽雪街滚入星海，和雪团一起挑战每天的九十秒雪道。">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <script src="site.js?v=cinema2"></script>
-    <link rel="stylesheet" href="fonts/snowball.css?v=cinema3">
-    <link rel="stylesheet" href="base.css?v=cinema1">
-    <link rel="stylesheet" href="snow.css?v=cinema1">
-    <link rel="stylesheet" href="film.css?v=cinema3">
-    <script defer src="film.js?v=cinema3"></script>
+    <style>
+        :root.arriving { overflow:hidden; overscroll-behavior:none; }
+        .arriving :is(header,main,footer) { visibility:hidden; }
+        #arrival {
+            position:fixed; inset:0; z-index:1000; display:grid; place-content:center; justify-items:center;
+            color:#fff1cf; background:radial-gradient(ellipse at 50% 44%,#154d60 0%,#092e41 44%,#041827 100%);
+            opacity:0; visibility:hidden; pointer-events:none; transition:opacity .35s,visibility 0s .35s;
+        }
+        .arriving #arrival { opacity:1; visibility:visible; pointer-events:auto; transition:none; }
+        #arrival svg { width:clamp(98px,17vmin,150px); filter:drop-shadow(0 2px 26px #70efe43b); }
+        #arrival i { width:clamp(168px,28vmin,250px); height:1px; margin:clamp(26px,5vmin,44px) 0 18px; background:#a1e2dc42; }
+        #arrival i::before {
+            content:""; display:block; width:var(--filled,0%); height:100%;
+            background:linear-gradient(90deg,#65bbbf,#c2f7f3 80%,#ffeabe); box-shadow:0 0 10px #94fff8; transition:width .22s;
+        }
+        #arrival i::after {
+            content:""; position:relative; display:block; left:var(--filled,0%); width:12px; height:12px; margin:-6.5px 0 0 -6px;
+            background:currentColor; clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%); transition:left .22s;
+        }
+        #arrival::after { content:attr(aria-valuenow) "%"; font:14px/1 Georgia,serif; font-variant-numeric:tabular-nums; letter-spacing:.16em; color:#c1e9e7; }
+        @media (prefers-reduced-motion:no-preference) {
+            .arriving #arrival path:nth-child(2) { transform-box:fill-box; transform-origin:center; animation:glint 1.4s ease-in-out infinite alternate; }
+            @keyframes glint { from { opacity:.48; transform:scale(.72); } to { opacity:1; transform:scale(1.12); } }
+        }
+    </style>
+    <script>
+        document.documentElement.classList.add('arriving')
+        function arrive() {
+            clearTimeout(arrivalLimit)
+            document.documentElement.classList.remove('arriving')
+            document.dispatchEvent(new Event('sceneready'))
+        }
+        const arrivalLimit = setTimeout(arrive,14000)
+    </script>
+    <script defer src="site.js?v=clear1" onerror="document.addEventListener('DOMContentLoaded',arrive,{once:true})"></script>
+    <script defer src="film.js?v=clear1"></script>
     <script defer src="weather.js?v=cinema1"></script>
 </head>
 <body class="snowball">
-    <header>
-        <a class="brand" href="index.html" aria-label="返回乾浔工作室首页"><svg aria-hidden="true" viewBox="140 174 940 930"><g fill="currentColor">
+    <div id="arrival" role="progressbar" aria-label="正在准备画面" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <svg aria-hidden="true" viewBox="140 174 940 930"><g id="qx-mark" fill="currentColor">
     <path d="M271 881C113 741 134 521 292 361C417 234 617 163 802 242C626 188 425 284 326 424C235 553 230 716 320 800C268 820 257 847 271 881Z"/>
     <path d="M924 220C935 277 947 291 1001 302C947 313 934 327 924 385C913 327 901 314 847 302C900 291 913 277 924 220Z"/>
     <path fill="var(--river, #99DBE0)" d="M553 748C383 776 247 832 295 880C350 937 591 879 611 915C620 935 495 942 505 991C511 1028 611 1061 751 1049C872 1039 986 1029 1058 1070C969 975 715 1018 715 973C715 951 777 944 767 905C748 831 396 891 383 838C373 805 471 770 553 748Z"/>
     <path d="M505 342C546 457 701 489 756 503Q782 509 794 520L786 531Q809 521 825 501C854 466 893 448 929 459L961 455C912 480 919 516 876 571C958 580 1053 749 1018 860C1005 746 865 686 779 685Q800 667 810 651C687 739 474 752 367 813C448 755 551 745 646 677C569 707 424 681 314 760C435 649 612 704 724 599Q696 610 668 601Q683 596 694 587C580 574 490 438 505 342Z"/>
-  </g></svg><span lang="en">Qianxun Games</span></a>
+  </g></svg>
+        <i aria-hidden="true"></i>
+    </div>
+    <link rel="stylesheet" href="fonts/snowball.css?v=cinema3">
+    <link rel="stylesheet" href="base.css?v=clear1">
+    <link rel="stylesheet" href="snow.css?v=cinema1">
+    <link rel="stylesheet" href="film.css?v=cinema3">
+    <header>
+        <a class="brand" href="index.html" aria-label="返回乾浔工作室首页"><svg aria-hidden="true" viewBox="140 174 940 930"><use href="#qx-mark"/></svg><span lang="en">Qianxun Games</span></a>
         <nav id="navigation" aria-label="主导航">
             <a href="index.html#works">全部作品</a>
             <a href="#intro" aria-current="location">雪团大冒险</a>
@@ -59,19 +97,19 @@
             </div>
             <a class="descend" href="#slope" aria-label="继续向下浏览"><span>向下探索</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13.6 8 15 10 23 12C15 13.4 13.5 15.4 12 24C10.3 15.6 9 13.5 1 12C8.8 10.3 10.5 7.8 12 0Z"/></svg></a>
         </section>
-        <section id="slope" data-defer aria-label="雪道之旅" data-header="ink">
+        <section id="slope" aria-label="雪道之旅" data-header="ink">
             <div class="overture">
                 <h2>雪道之旅</h2>
                 <p>手指左右滑，听着鼓点接雪花。</p>
             </div>
             <figure class="pan">
-                <img src="art/snow-skyline.jpg" alt="沿雪道从雪镇滑向极光的雪团" loading="lazy">
+                <img src="art/snow-skyline.jpg" alt="沿雪道从雪镇滑向极光的雪团" fetchpriority="low">
                             <video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-preview="snowfall"></video>
             </figure>
         </section>
-        <section id="endless" data-defer class="track" aria-labelledby="endless-title">
-            <img class="route" src="art/snow-village.jpg" alt="" loading="lazy">
-            <img class="route alt" src="art/snow-sunset.jpg" alt="" loading="lazy">
+        <section id="endless" class="track" aria-labelledby="endless-title">
+            <img class="route" src="art/snow-village.jpg" alt="" fetchpriority="low">
+            <img class="route alt" src="art/snow-sunset.jpg" alt="" fetchpriority="low">
             <canvas class="weather" aria-hidden="true"></canvas>
             <div class="illustrated">
                 <div class="direction">
@@ -80,14 +118,14 @@
                     <p>顺着金线，连着接住四朵雪花。<br>蓝圈能撞，红圈要躲，别错过下一拍！</p>
                 </div>
                 <figure class="run">
-                    <img src="art/snow-run.webp" alt="在无尽雪街里连滑接雪花" loading="lazy">
+                    <img src="art/snow-run.webp" alt="在无尽雪街里连滑接雪花" fetchpriority="low">
                             <video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-preview="drift"></video>
                 </figure>
             </div>
         </section>
-        <section id="sprint" data-defer class="track" aria-labelledby="sprint-title">
-            <img class="route" src="art/snow-aurora.jpg" alt="" loading="lazy">
-            <img class="route alt" src="art/snow-star.jpg" alt="" loading="lazy">
+        <section id="sprint" class="track" aria-labelledby="sprint-title">
+            <img class="route" src="art/snow-aurora.jpg" alt="" fetchpriority="low">
+            <img class="route alt" src="art/snow-star.jpg" alt="" fetchpriority="low">
             <canvas class="weather" aria-hidden="true"></canvas>
             <div class="illustrated">
                 <div class="direction">
@@ -97,12 +135,12 @@
                     <button data-watch="gameplay" class="play-film" aria-haspopup="dialog"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="m18 14 12 8-12 8Z"/></svg>观看实机录屏</button>
                 </div>
                 <figure class="run">
-                    <img src="art/snow-race.webp" alt="今日雪道最后十秒冲刺" loading="lazy">
+                    <img src="art/snow-race.webp" alt="今日雪道最后十秒冲刺" fetchpriority="low">
                             <video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-preview="sprint"></video>
                 </figure>
             </div>
         </section>
-        <section id="notes" data-defer aria-labelledby="notes-title">
+        <section id="notes" aria-labelledby="notes-title">
             <h2 id="notes-title">开发手记</h2>
             <div class="memo">
                 <article>
@@ -122,12 +160,12 @@
                 </article>
             </div>
         </section>
-        <section id="play" data-defer aria-label="雪团大冒险游戏主页">
-            <img src="art/snow-skyline.jpg" alt="" loading="lazy">
+        <section id="play" aria-label="雪团大冒险游戏主页">
+            <img src="art/snow-skyline.jpg" alt="" fetchpriority="low">
             <canvas class="weather" aria-hidden="true"></canvas>
             <div class="settle">
                 <div class="pal" aria-hidden="true"></div>
-                <img src="art/snow-logo.png" width="552" height="368" loading="lazy" alt="雪团大冒险">
+                <img src="art/snow-logo.png" width="552" height="368" fetchpriority="low" alt="雪团大冒险">
                 <a class="to-game" href="https://www.taptap.cn/app/1224469" target="_blank" rel="noopener noreferrer">前往 TapTap</a>
             </div>
         </section>

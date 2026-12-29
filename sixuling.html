@@ -7,24 +7,62 @@
     <title>四序令 · 乾浔工作室</title>
     <meta name="description" content="从古树镇出发，随四位旅人踏遍二十四节气。春日挽弓，盛夏引雷，入秋挥刀，落雪出拳，寻回四季之轮。">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <script src="site.js?v=cinema2"></script>
-    <link rel="stylesheet" href="fonts/sixuling.css?v=cinema3">
-    <link rel="stylesheet" href="base.css?v=cinema1">
-    <link rel="stylesheet" href="game.css?v=cinema1">
-    <link rel="stylesheet" href="film.css?v=cinema3">
-    <script defer src="film.js?v=cinema3"></script>
+    <style>
+        :root.arriving { overflow:hidden; overscroll-behavior:none; }
+        .arriving :is(header,main,footer) { visibility:hidden; }
+        #arrival {
+            position:fixed; inset:0; z-index:1000; display:grid; place-content:center; justify-items:center;
+            color:#fff1cf; background:radial-gradient(ellipse at 50% 44%,#154d60 0%,#092e41 44%,#041827 100%);
+            opacity:0; visibility:hidden; pointer-events:none; transition:opacity .35s,visibility 0s .35s;
+        }
+        .arriving #arrival { opacity:1; visibility:visible; pointer-events:auto; transition:none; }
+        #arrival svg { width:clamp(98px,17vmin,150px); filter:drop-shadow(0 2px 26px #70efe43b); }
+        #arrival i { width:clamp(168px,28vmin,250px); height:1px; margin:clamp(26px,5vmin,44px) 0 18px; background:#a1e2dc42; }
+        #arrival i::before {
+            content:""; display:block; width:var(--filled,0%); height:100%;
+            background:linear-gradient(90deg,#65bbbf,#c2f7f3 80%,#ffeabe); box-shadow:0 0 10px #94fff8; transition:width .22s;
+        }
+        #arrival i::after {
+            content:""; position:relative; display:block; left:var(--filled,0%); width:12px; height:12px; margin:-6.5px 0 0 -6px;
+            background:currentColor; clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%); transition:left .22s;
+        }
+        #arrival::after { content:attr(aria-valuenow) "%"; font:14px/1 Georgia,serif; font-variant-numeric:tabular-nums; letter-spacing:.16em; color:#c1e9e7; }
+        @media (prefers-reduced-motion:no-preference) {
+            .arriving #arrival path:nth-child(2) { transform-box:fill-box; transform-origin:center; animation:glint 1.4s ease-in-out infinite alternate; }
+            @keyframes glint { from { opacity:.48; transform:scale(.72); } to { opacity:1; transform:scale(1.12); } }
+        }
+    </style>
+    <script>
+        document.documentElement.classList.add('arriving')
+        function arrive() {
+            clearTimeout(arrivalLimit)
+            document.documentElement.classList.remove('arriving')
+            document.dispatchEvent(new Event('sceneready'))
+        }
+        const arrivalLimit = setTimeout(arrive,14000)
+    </script>
+    <script defer src="site.js?v=clear1" onerror="document.addEventListener('DOMContentLoaded',arrive,{once:true})"></script>
+    <script defer src="film.js?v=clear1"></script>
     <script defer src="weather.js?v=cinema1"></script>
     <script defer src="strike.js?v=cinema1"></script>
     <script defer src="game.js?v=cinema1"></script>
 </head>
 <body class="sixuling">
-    <header>
-        <a class="brand" href="index.html" aria-label="返回乾浔工作室首页"><svg aria-hidden="true" viewBox="140 174 940 930"><g fill="currentColor">
+    <div id="arrival" role="progressbar" aria-label="正在准备画面" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <svg aria-hidden="true" viewBox="140 174 940 930"><g id="qx-mark" fill="currentColor">
     <path d="M271 881C113 741 134 521 292 361C417 234 617 163 802 242C626 188 425 284 326 424C235 553 230 716 320 800C268 820 257 847 271 881Z"/>
     <path d="M924 220C935 277 947 291 1001 302C947 313 934 327 924 385C913 327 901 314 847 302C900 291 913 277 924 220Z"/>
     <path fill="var(--river, #99DBE0)" d="M553 748C383 776 247 832 295 880C350 937 591 879 611 915C620 935 495 942 505 991C511 1028 611 1061 751 1049C872 1039 986 1029 1058 1070C969 975 715 1018 715 973C715 951 777 944 767 905C748 831 396 891 383 838C373 805 471 770 553 748Z"/>
     <path d="M505 342C546 457 701 489 756 503Q782 509 794 520L786 531Q809 521 825 501C854 466 893 448 929 459L961 455C912 480 919 516 876 571C958 580 1053 749 1018 860C1005 746 865 686 779 685Q800 667 810 651C687 739 474 752 367 813C448 755 551 745 646 677C569 707 424 681 314 760C435 649 612 704 724 599Q696 610 668 601Q683 596 694 587C580 574 490 438 505 342Z"/>
-  </g></svg><span lang="en">Qianxun Games</span></a>
+  </g></svg>
+        <i aria-hidden="true"></i>
+    </div>
+    <link rel="stylesheet" href="fonts/sixuling.css?v=cinema3">
+    <link rel="stylesheet" href="base.css?v=clear1">
+    <link rel="stylesheet" href="game.css?v=cinema1">
+    <link rel="stylesheet" href="film.css?v=cinema3">
+    <header>
+        <a class="brand" href="index.html" aria-label="返回乾浔工作室首页"><svg aria-hidden="true" viewBox="140 174 940 930"><use href="#qx-mark"/></svg><span lang="en">Qianxun Games</span></a>
         <nav id="navigation" aria-label="主导航">
             <a href="index.html#works">全部作品</a>
             <a href="#intro" aria-current="location">四序令</a>
@@ -62,9 +100,9 @@
             <a class="descend" href="#seasons" aria-label="继续向下浏览"><span>向下探索</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13.6 8 15 10 23 12C15 13.4 13.5 15.4 12 24C10.3 15.6 9 13.5 1 12C8.8 10.3 10.5 7.8 12 0Z"/></svg></a>
         </section>
         <div id="seasons" role="region" aria-label="四季行卷" data-header="ink">
-            <section class="chapter spring" data-defer aria-labelledby="place-0">
+            <section class="chapter spring" aria-labelledby="place-0">
                 <div class="paint" aria-hidden="true">
-                    <img src="art/term-0.webp" loading="lazy" alt="">
+                    <img src="art/term-0.webp" fetchpriority="low" alt="">
                 </div>
                 <div class="leaf">
                     <div class="verse">
@@ -83,7 +121,7 @@
                     </div>
                     <div class="vista">
                         <figure class="sample">
-                            <img src="art/play-0.webp?v=341" alt="桃源春渡的实机战斗" loading="lazy">
+                            <img src="art/play-0.webp?v=341" alt="桃源春渡的实机战斗" fetchpriority="low">
                             <video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-preview="spring"></video>
                         </figure>
                         <div class="stage" aria-hidden="true">
@@ -93,9 +131,9 @@
                     </div>
                 </div>
             </section>
-            <section class="chapter summer" data-defer aria-labelledby="place-1">
+            <section class="chapter summer" aria-labelledby="place-1">
                 <div class="paint" aria-hidden="true">
-                    <img src="art/term-6.webp" loading="lazy" alt="">
+                    <img src="art/term-6.webp" fetchpriority="low" alt="">
                 </div>
                 <div class="leaf">
                     <div class="verse">
@@ -114,7 +152,7 @@
                     </div>
                     <div class="vista">
                         <figure class="sample">
-                            <img src="art/play-1.webp?v=341" alt="碧涧飞瀑的实机战斗" loading="lazy">
+                            <img src="art/play-1.webp?v=341" alt="碧涧飞瀑的实机战斗" fetchpriority="low">
                             <video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-preview="summer"></video>
                         </figure>
                         <div class="stage" aria-hidden="true">
@@ -124,9 +162,9 @@
                     </div>
                 </div>
             </section>
-            <section class="chapter autumn" data-defer aria-labelledby="place-2">
+            <section class="chapter autumn" aria-labelledby="place-2">
                 <div class="paint" aria-hidden="true">
-                    <img src="art/term-12.webp" loading="lazy" alt="">
+                    <img src="art/term-12.webp" fetchpriority="low" alt="">
                 </div>
                 <div class="leaf">
                     <div class="verse">
@@ -145,7 +183,7 @@
                     </div>
                     <div class="vista">
                         <figure class="sample">
-                            <img src="art/play-2.webp?v=341" alt="枫溪暮鼓的实机战斗" loading="lazy">
+                            <img src="art/play-2.webp?v=341" alt="枫溪暮鼓的实机战斗" fetchpriority="low">
                             <video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-preview="autumn"></video>
                         </figure>
                         <div class="stage" aria-hidden="true">
@@ -155,9 +193,9 @@
                     </div>
                 </div>
             </section>
-            <section class="chapter winter" data-defer aria-labelledby="place-3">
+            <section class="chapter winter" aria-labelledby="place-3">
                 <div class="paint" aria-hidden="true">
-                    <img src="art/term-18.webp" loading="lazy" alt="">
+                    <img src="art/term-18.webp" fetchpriority="low" alt="">
                 </div>
                 <div class="leaf">
                     <div class="verse">
@@ -176,7 +214,7 @@
                     </div>
                     <div class="vista">
                         <figure class="sample">
-                            <img src="art/play-3.webp?v=341" alt="雪岭星河的实机战斗" loading="lazy">
+                            <img src="art/play-3.webp?v=341" alt="雪岭星河的实机战斗" fetchpriority="low">
                             <video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-preview="winter"></video>
                         </figure>
                         <div class="stage" aria-hidden="true">
@@ -187,8 +225,8 @@
                 </div>
             </section>
         </div>
-        <section id="combat" data-defer aria-labelledby="route-title">
-            <img src="art/town-dusk.webp" width="1216" height="684" loading="lazy" alt="灯火初明的古树镇">
+        <section id="combat" aria-labelledby="route-title">
+            <img src="art/town-dusk.webp" width="1216" height="684" fetchpriority="low" alt="灯火初明的古树镇">
             <div>
                 <h2 id="route-title">四季，由你开卷</h2>
                 <p>从古树镇出发，任选一季启程。<br>循着灯火探入支路，找到藏在裂壁后的宝箱。<br>击败守将，为四季之轮寻回一片花叶。</p>
@@ -196,51 +234,51 @@
             </div>
             <canvas class="weather" data-kind="fire" aria-hidden="true"></canvas>
         </section>
-        <section id="notes" data-defer aria-labelledby="notes-title">
+        <section id="notes" aria-labelledby="notes-title">
             <h2 id="notes-title">开发手记</h2>
             <div class="entries">
                     <article>
                         <div class="revision">
-                            <figure><img src="art/before.webp" loading="lazy" alt="秋卷石阶的早期画面"><figcaption>调整前</figcaption></figure>
-                            <figure><img src="art/after.webp" loading="lazy" alt="调整后的石阶和山体"><figcaption>调整后</figcaption></figure>
+                            <figure><img src="art/before.webp" fetchpriority="low" alt="秋卷石阶的早期画面"><figcaption>调整前</figcaption></figure>
+                            <figure><img src="art/after.webp" fetchpriority="low" alt="调整后的石阶和山体"><figcaption>调整后</figcaption></figure>
                         </div>
                         <h3>一段石阶，来回跑了许多遍</h3>
                         <p>第一次上山，我让刀剑客停在半坡，才看清脚下的石板竟然悬着。补上山体，又觉得每一步都像翻墙。削薄石板，把最后几级埋进岩层，这回终于能抬头看一眼秋色。</p>
                     </article>
                     <article>
-                        <figure><img src="art/play-2.webp?v=341" loading="lazy" alt="白衣旅人在秋卷挥刀"></figure>
+                        <figure><img src="art/play-2.webp?v=341" fetchpriority="low" alt="白衣旅人在秋卷挥刀"></figure>
                         <h3>一刀落下，留一瞬停顿</h3>
                         <p>旅人的刀明明砍中了，手上却像挥了个空。我把动作一格格倒回去看，在碰到敌人的那一瞬停了一下。再接纵斩和直刺，三下的力道才分得开。</p>
                     </article>
                     <article>
-                        <figure><img src="art/town-day.webp" loading="lazy" alt="古树镇白天的底画"><img class="dusk" src="art/town-dusk.webp" loading="lazy" alt="黄昏时的古树镇"><img class="dark" src="art/town-night.webp" loading="lazy" alt="古树镇夜景"></figure>
+                        <figure><img src="art/town-day.webp" fetchpriority="low" alt="古树镇白天的底画"><img class="dusk" src="art/town-dusk.webp" fetchpriority="low" alt="黄昏时的古树镇"><img class="dark" src="art/town-night.webp" fetchpriority="low" alt="古树镇夜景"></figure>
                         <h3>篝火旁的空树墩</h3>
                         <p>白天、黄昏、深夜，我给古树镇画了三次，最后三幅都留了下来。回镇时，游戏会按你当地的时间挑一幅。篝火边还空着一个位子，留给正在路上的你。</p>
                     </article>
                     <article>
-                        <figure><img src="art/place-0.webp" loading="lazy" alt="碧涧关口"><img class="dusk" src="art/place-1.webp" loading="lazy" alt="地下水渠"><img class="dark" src="art/place-2.webp" loading="lazy" alt="水渠和地上的路线"></figure>
+                        <figure><img src="art/place-0.webp" fetchpriority="low" alt="碧涧关口"><img class="dusk" src="art/place-1.webp" fetchpriority="low" alt="地下水渠"><img class="dark" src="art/place-2.webp" fetchpriority="low" alt="水渠和地上的路线"></figure>
                         <h3>桥下的水流去了哪里</h3>
                         <p>最初桥下只有一条长廊。我试着让水渠和地面在几处相通，才有了一个有意思的选择。现在就下去找机关，还是先沿桥走，待会儿再从另一头绕回来？</p>
                     </article>
                     <article>
-                        <figure><img src="art/guide-valley.webp" loading="lazy" alt="春日花谷里的归燕"><div class="wing" aria-hidden="true"></div></figure>
+                        <figure><img src="art/guide-valley.webp" fetchpriority="low" alt="春日花谷里的归燕"><div class="wing" aria-hidden="true"></div></figure>
                         <h3>让归燕少说两句话</h3>
                         <p>最初你在岔路一停，归燕就开口。可万一你只是想看会儿风景呢？后来我让它多等一等。真要提醒，也只说一件事，比如穿过光门之前，还有路可以回头走。</p>
                     </article>
                     <article>
-                        <figure><img src="art/medal.webp" loading="lazy" alt="嵌满桃花、莲花、枫叶和雪花的四季之轮"></figure>
+                        <figure><img src="art/medal.webp" fetchpriority="low" alt="嵌满桃花、莲花、枫叶和雪花的四季之轮"></figure>
                         <h3>把走过的四季嵌进玉盘</h3>
                         <p>第一版勋章放了一整块月白玉，远看就像已经集齐了。我挖空还没走过的季节，只留下金燕和一圈刻度。每回到镇上，多一瓣桃花，或是一片雪。</p>
                     </article>
             </div>
         </section>
-        <section id="play" data-defer aria-label="四序令游戏主页">
-            <img src="art/lake.webp" alt="" loading="lazy">
+        <section id="play" aria-label="四序令游戏主页">
+            <img src="art/lake.webp" alt="" fetchpriority="low">
             <canvas class="weather" data-kind="fire" aria-hidden="true"></canvas>
             <div>
                 <div class="edict">
-                    <h2><img src="art/sixuling-logo.webp" alt="四序令" width="1280" height="720" loading="lazy"></h2>
-                    <div class="motto"><img src="art/sixuling-motto.webp" alt="一令动四序·万物再逢春" width="1200" height="400" loading="lazy"></div>
+                    <h2><img src="art/sixuling-logo.webp" alt="四序令" width="1280" height="720" fetchpriority="low"></h2>
+                    <div class="motto"><img src="art/sixuling-motto.webp" alt="一令动四序·万物再逢春" width="1200" height="400" fetchpriority="low"></div>
                 </div>
                 <a class="to-game" href="https://www.taptap.cn/app/1213588" target="_blank" rel="noopener noreferrer">前往 TapTap</a>
             </div>

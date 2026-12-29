@@ -2,16 +2,20 @@
 const screening = document.querySelector('#screening')
 const cuts = document.querySelectorAll('[data-preview]')
 const visibleCuts = new Set()
-const approaching = new Map()
+const nearbyCuts = new Set()
 const connection = navigator.connection
-function filmPath(name,snow) {
-    return snow ? 'media/'+name+'.mp4' : 'media/'+name+'.mp4?v=341'
+function filmPath(name) {
+    return 'media/'+name+'.mp4?v=clear1'
 }
 function syncCuts() {
-    const play = !screening?.open && !site.isStill() && !document.hidden && !connection?.saveData && !document.body.classList.contains('menu-open')
+    const play = !document.documentElement.classList.contains('arriving') && !screening?.open &&
+        !site.isStill() && !document.hidden && !connection?.saveData && !document.body.classList.contains('menu-open')
     for (const video of cuts) {
+        if (play && (nearbyCuts.has(video) || visibleCuts.has(video)) && !video.hasAttribute('src')) {
+            video.preload = 'auto'
+            video.src = filmPath(video.dataset.preview)
+        }
         if (play && visibleCuts.has(video)) {
-            if (!video.hasAttribute('src')) video.src = filmPath(video.dataset.preview,document.body.classList.contains('snowball'))
             if (video.paused) video.play().catch(() => video.classList.remove('playing'))
         } else {
             video.pause()
@@ -19,21 +23,18 @@ function syncCuts() {
         }
     }
 }
+// Buffer the next chapter without animating off-screen scenes.
+const nearby = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+        if (entry.isIntersecting) nearbyCuts.add(entry.target)
+        else nearbyCuts.delete(entry.target)
+    }
+    syncCuts()
+},{rootMargin:'80% 0px'})
 const visibility = new IntersectionObserver(entries => {
     for (const entry of entries) {
-        const cut = entry.target
-        if (entry.intersectionRatio >= .2) {
-            // Let the still frame carry a quick scroll past a chapter.
-            approaching.set(cut,setTimeout(()=>{
-                approaching.delete(cut)
-                visibleCuts.add(cut)
-                syncCuts()
-            },240))
-        } else {
-            clearTimeout(approaching.get(cut))
-            approaching.delete(cut)
-            visibleCuts.delete(cut)
-        }
+        if (entry.intersectionRatio >= .2) visibleCuts.add(entry.target)
+        else visibleCuts.delete(entry.target)
     }
     syncCuts()
 },{threshold:.2})
@@ -41,7 +42,9 @@ for (const cut of cuts) {
     cut.onplaying = () => cut.classList.add('playing')
     cut.onerror = () => cut.classList.remove('playing')
     visibility.observe(cut)
+    nearby.observe(cut)
 }
+document.addEventListener('sceneready',syncCuts,{once:true})
 connection?.addEventListener('change',syncCuts)
 document.addEventListener('motionchange',syncCuts)
 document.addEventListener('visibilitychange',syncCuts)
@@ -105,11 +108,9 @@ if (screening) {
     const sound = screening.querySelector('.film-sound')
     const quality = screening.querySelector('.film-quality')
     let current
-    let light
-    let manual
+    let light = false
     let retryTimer
-    let fallbackTimer
-    let stalls
+    try { light = sessionStorage.getItem('qx-film-quality') === 'lite' } catch {}
 
     function setMuted(value) {
         muted = value
@@ -124,7 +125,7 @@ if (screening) {
     }
     function syncTrack() {
         if (!track) return
-        if (muted || screening.open || document.hidden || away) {
+        if (muted || screening.open || document.hidden || away || document.documentElement.classList.contains('arriving')) {
             track.pause()
         } else if (track.paused) {
             track.play().catch(error => {
@@ -135,6 +136,7 @@ if (screening) {
         }
     }
     if (track) {
+        document.addEventListener('sceneready',syncTrack,{once:true})
         track.volume = .33
         track.onplaying = track.onpause = () => {
             blocked = false
@@ -194,7 +196,6 @@ if (screening) {
     film.onplay = film.onpause = film.onended = playback
     function stopLoading() {
         clearTimeout(retryTimer)
-        clearTimeout(fallbackTimer)
         if (!film.error) filmError.hidden = true
         screening.classList.remove('loading')
     }
@@ -206,13 +207,6 @@ if (screening) {
             filmError.textContent = '网络较慢，点击重试'
             filmError.hidden = false
         },12000)
-        if (light || manual || film.seeking) return
-        // A slow first byte or repeated stalls can justify a smaller transfer.
-        clearTimeout(fallbackTimer)
-        const delay = !film.currentTime ? 4000 : ++stalls > 1 ? 450 : 1800
-        fallbackTimer = setTimeout(() => {
-            if (screening.open && !film.paused && !film.seeking && film.readyState < 3) switchQuality()
-        },delay)
     }
     film.onplaying = film.oncanplay = stopLoading
     film.onerror = () => {
@@ -232,25 +226,14 @@ if (screening) {
         event.preventDefault()
         if (!event.repeat) play.click()
     }
-    function preferLight() {
-        if (site.isStill() || connection?.saveData) return true
-        if (connection?.downlink < 1.25 || ['slow-2g','2g','3g'].includes(connection?.effectiveType)) return true
-        // A very slow first page can cost another round trip if we start at HD.
-        return performance.getEntriesByType('navigation')[0]?.domContentLoadedEventStart > 5000
-    }
-    function switchQuality() {
-        light = !light
-        showFilm(current,film.currentTime,!film.paused)
-    }
     quality.onclick = () => {
-        manual = true
-        switchQuality()
+        light = !light
+        try { sessionStorage.setItem('qx-film-quality',light ? 'lite' : 'hd') } catch {}
+        showFilm(current,film.currentTime,!film.paused)
     }
     function showFilm(name,at=0,autoplay=true) {
         const title = snow ? '雪团大冒险' : '四序令'
         if (!screening.open) {
-            manual = false
-            light = preferLight()
             screening.classList.toggle('snow-film',snow)
             screening.querySelector('.film-title').textContent = title
             screening.setAttribute('aria-label',title+'视频')
@@ -258,13 +241,12 @@ if (screening) {
             screening.showModal()
             syncCuts()
         }
-        const src = filmPath((snow ? 'snow-' : '')+name+(light ? '-lite' : ''),snow)
+        const src = filmPath((snow ? 'snow-' : '')+name+(light ? '-lite' : ''))
         if (film.getAttribute('src')===src && !film.error && filmError.hidden) {
             if (film.paused) playFilm()
             return
         }
         stopLoading()
-        stalls = 0
         current = name
         quality.textContent = light ? '流畅' : '高清'
         site.label(quality,light ? '当前流畅，切换至高清' : '当前高清，切换至流畅')

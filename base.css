@@ -50,9 +50,6 @@ button { cursor:pointer; border:0; margin:0; padding:0; background:none; }
 }
 .motto::after { transform:scaleX(-1); }
 .js .motto:not(.illustrated)::before,.js .motto:not(.illustrated)::after { visibility:hidden; }
-/* Only unhide scene art when a scroll or a deep link brings it close. */
-.js [data-defer] img[loading=lazy] { display:none; }
-.js [data-defer] :is(.model,.flourish,.pal,.wing,.crew) { background-image:none!important; }
 .edict h1,.edict h2 { aspect-ratio:16/9; }
 .motto { aspect-ratio:3.911; }
 ::selection { color:#001e31; background:#a2ebde; }

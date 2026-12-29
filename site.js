@@ -41,31 +41,39 @@ const site = (() => {
         document.addEventListener('visibilitychange',syncLight)
     }
 
+    // Decode the gallery and its CSS sprites before revealing the page.
+    async function prepare() {
+        const meter = document.getElementById('arrival')
+        if (!meter || !root.classList.contains('arriving')) return
+        const images = [...document.querySelectorAll('main img')]
+        const sprites = new Set()
+        for (const node of document.querySelectorAll('.model,.flourish,.pal,.wing,.crew')) {
+            const url = getComputedStyle(node).backgroundImage.match(/url\("([^"]+)"\)/)
+            if (url) sprites.add(url[1])
+        }
+        for (const url of sprites) {
+            const image = new Image()
+            image.src = url
+            images.push(image)
+        }
+        // An unavailable illustration must not trap a visitor on the opening screen.
+        const jobs = images.map(image => image.decode())
+        jobs.push(document.fonts.ready)
+        let done = 0
+        function advance() {
+            const value = Math.floor(++done/jobs.length*100)
+            meter.setAttribute('aria-valuenow',value)
+            meter.style.setProperty('--filled',value+'%')
+        }
+        await Promise.all(jobs.map(job => job.then(advance,advance)))
+        if (root.classList.contains('arriving')) arrive()
+    }
+
     // Anchor links should land before the deferred illustration scripts finish.
     const entry = location.hash
     if (entry) root.classList.add('locating')
     document.addEventListener('DOMContentLoaded',() => {
-        // Let the browser discover off-screen artwork one section at a time.
-        const waiting = new Set(document.querySelectorAll('[data-defer]'))
-        function reveal(section) {
-            if (!waiting.delete(section)) return
-            section.removeAttribute('data-defer')
-        }
-        function revealNearby() {
-            if (!waiting.size) return
-            const margin = scrollY ? innerHeight*.64 : -1
-            for (const section of waiting) {
-                const {top,bottom} = section.getBoundingClientRect()
-                if (top>=innerHeight+margin || bottom<=-margin) continue
-                reveal(section)
-            }
-        }
-        document.addEventListener('click',e=>{
-            const hash = e.target.closest('a[href^="#"]')?.hash
-            if (!hash || !waiting.size) return
-            const target = document.getElementById(hash.slice(1))
-            reveal(waiting.has(target) ? target : target?.querySelector('[data-defer]'))
-        })
+        prepare()
         for (const img of document.querySelectorAll('.motto img')) {
             const reveal = () => img.parentElement.classList.add('illustrated')
             if (img.complete && img.naturalWidth) reveal()
@@ -85,7 +93,6 @@ const site = (() => {
         let current = destinations.find(item => item.link.hasAttribute('aria-current'))
 
         function updateNavigation() {
-            revealNearby()
             const focusLine = innerHeight * .45
             const limit = root.scrollHeight - innerHeight
             const atEnd = Math.ceil(scrollY) >= limit - 2
@@ -166,7 +173,7 @@ const site = (() => {
         let elapsed = 0
         let dirty = true
         function queue() {
-            if (visible && !document.hidden && !request) request = requestAnimationFrame(paint)
+            if (visible && !document.hidden && !request && !root.classList.contains('arriving')) request = requestAnimationFrame(paint)
         }
         function update() {
             dirty = true
@@ -194,6 +201,7 @@ const site = (() => {
         addEventListener('resize',update)
         addEventListener('pageshow',update)
         document.addEventListener('motionchange',update)
+        document.addEventListener('sceneready',update,{once:true})
         dialog?.addEventListener('close',update)
         document.addEventListener('visibilitychange',update)
         return update

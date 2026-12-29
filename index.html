@@ -7,24 +7,62 @@
     <title>乾浔工作室 · Qianxun Games</title>
     <meta name="description" content="乾浔是一间独立游戏工作室。沿着归燕的航迹，走进《四序令》的二十四节气，跟着《雪团大冒险》的节拍滑进星海。">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <script src="site.js?v=cinema2"></script>
-    <link rel="stylesheet" href="fonts/index.css?v=cinema3">
-    <link rel="stylesheet" href="base.css?v=cinema1">
-    <link rel="stylesheet" href="film.css?v=cinema3">
-    <link rel="stylesheet" href="studio.css?v=cinema1">
-    <script defer src="film.js?v=cinema3"></script>
+    <style>
+        :root.arriving { overflow:hidden; overscroll-behavior:none; }
+        .arriving :is(header,main,footer) { visibility:hidden; }
+        #arrival {
+            position:fixed; inset:0; z-index:1000; display:grid; place-content:center; justify-items:center;
+            color:#fff1cf; background:radial-gradient(ellipse at 50% 44%,#154d60 0%,#092e41 44%,#041827 100%);
+            opacity:0; visibility:hidden; pointer-events:none; transition:opacity .35s,visibility 0s .35s;
+        }
+        .arriving #arrival { opacity:1; visibility:visible; pointer-events:auto; transition:none; }
+        #arrival svg { width:clamp(98px,17vmin,150px); filter:drop-shadow(0 2px 26px #70efe43b); }
+        #arrival i { width:clamp(168px,28vmin,250px); height:1px; margin:clamp(26px,5vmin,44px) 0 18px; background:#a1e2dc42; }
+        #arrival i::before {
+            content:""; display:block; width:var(--filled,0%); height:100%;
+            background:linear-gradient(90deg,#65bbbf,#c2f7f3 80%,#ffeabe); box-shadow:0 0 10px #94fff8; transition:width .22s;
+        }
+        #arrival i::after {
+            content:""; position:relative; display:block; left:var(--filled,0%); width:12px; height:12px; margin:-6.5px 0 0 -6px;
+            background:currentColor; clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%); transition:left .22s;
+        }
+        #arrival::after { content:attr(aria-valuenow) "%"; font:14px/1 Georgia,serif; font-variant-numeric:tabular-nums; letter-spacing:.16em; color:#c1e9e7; }
+        @media (prefers-reduced-motion:no-preference) {
+            .arriving #arrival path:nth-child(2) { transform-box:fill-box; transform-origin:center; animation:glint 1.4s ease-in-out infinite alternate; }
+            @keyframes glint { from { opacity:.48; transform:scale(.72); } to { opacity:1; transform:scale(1.12); } }
+        }
+    </style>
+    <script>
+        document.documentElement.classList.add('arriving')
+        function arrive() {
+            clearTimeout(arrivalLimit)
+            document.documentElement.classList.remove('arriving')
+            document.dispatchEvent(new Event('sceneready'))
+        }
+        const arrivalLimit = setTimeout(arrive,14000)
+    </script>
+    <script defer src="site.js?v=clear1" onerror="document.addEventListener('DOMContentLoaded',arrive,{once:true})"></script>
+    <script defer src="film.js?v=clear1"></script>
     <script defer src="water.js?v=cinema1"></script>
     <script defer src="studio.js?v=cinema1"></script>
     <script defer src="weather.js?v=cinema1"></script>
 </head>
 <body class="index">
-    <header>
-        <a class="brand" href="#home" aria-label="乾浔工作室首页"><svg aria-hidden="true" viewBox="140 174 940 930"><g fill="currentColor">
+    <div id="arrival" role="progressbar" aria-label="正在准备画面" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <svg aria-hidden="true" viewBox="140 174 940 930"><g id="qx-mark" fill="currentColor">
     <path d="M271 881C113 741 134 521 292 361C417 234 617 163 802 242C626 188 425 284 326 424C235 553 230 716 320 800C268 820 257 847 271 881Z"/>
     <path d="M924 220C935 277 947 291 1001 302C947 313 934 327 924 385C913 327 901 314 847 302C900 291 913 277 924 220Z"/>
     <path fill="var(--river, #99DBE0)" d="M553 748C383 776 247 832 295 880C350 937 591 879 611 915C620 935 495 942 505 991C511 1028 611 1061 751 1049C872 1039 986 1029 1058 1070C969 975 715 1018 715 973C715 951 777 944 767 905C748 831 396 891 383 838C373 805 471 770 553 748Z"/>
     <path d="M505 342C546 457 701 489 756 503Q782 509 794 520L786 531Q809 521 825 501C854 466 893 448 929 459L961 455C912 480 919 516 876 571C958 580 1053 749 1018 860C1005 746 865 686 779 685Q800 667 810 651C687 739 474 752 367 813C448 755 551 745 646 677C569 707 424 681 314 760C435 649 612 704 724 599Q696 610 668 601Q683 596 694 587C580 574 490 438 505 342Z"/>
-  </g></svg><span lang="en">Qianxun Games</span></a>
+  </g></svg>
+        <i aria-hidden="true"></i>
+    </div>
+    <link rel="stylesheet" href="fonts/index.css?v=cinema3">
+    <link rel="stylesheet" href="base.css?v=clear1">
+    <link rel="stylesheet" href="film.css?v=cinema3">
+    <link rel="stylesheet" href="studio.css?v=cinema1">
+    <header>
+        <a class="brand" href="#home" aria-label="乾浔工作室首页"><svg aria-hidden="true" viewBox="140 174 940 930"><use href="#qx-mark"/></svg><span lang="en">Qianxun Games</span></a>
         <nav id="navigation" aria-label="主导航">
             <a href="#home" aria-current="location">首页</a>
             <a href="#about">关于乾浔</a>
@@ -88,17 +126,17 @@
             </section>
         </div>
         <section id="works" aria-label="游戏作品">
-            <article class="work seasons-work" data-defer>
-                <img class="wash" src="art/lake.webp" alt="" loading="lazy">
+            <article class="work seasons-work">
+                <img class="wash" src="art/lake.webp" alt="" fetchpriority="low">
                 <div class="exhibit" aria-hidden="true">
-                    <img class="atlas" src="art/atlas.webp" alt="" width="1672" height="941" loading="lazy">
+                    <img class="atlas" src="art/atlas.webp" alt="" width="1672" height="941" fetchpriority="low">
                     <canvas class="weather" data-kind="fire"></canvas>
                 </div>
                 <div class="cover">
                     <div class="edition"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13.6 8 15 10 23 12C15 13.4 13.5 15.4 12 24C10.3 15.6 9 13.5 1 12C8.8 10.3 10.5 7.8 12 0Z"/></svg>国风动作冒险</div>
                     <div class="edict">
-                        <h2><img src="art/sixuling-logo.webp" alt="四序令" width="1280" height="720" loading="lazy"></h2>
-                        <div class="motto"><img src="art/sixuling-motto.webp" alt="一令动四序·万物再逢春" width="1200" height="400" loading="lazy"></div>
+                        <h2><img src="art/sixuling-logo.webp" alt="四序令" width="1280" height="720" fetchpriority="low"></h2>
+                        <div class="motto"><img src="art/sixuling-motto.webp" alt="一令动四序·万物再逢春" width="1200" height="400" fetchpriority="low"></div>
                     </div>
                     <p>春挽弓，夏引雷，秋挥刀，冬出拳。<br>踏遍二十四节气，寻回四季之轮。</p>
                     <div class="actions">
@@ -108,8 +146,8 @@
                 </div>
                 <a class="passage" href="#snow" aria-label="向下看雪团大冒险"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13.6 8 15 10 23 12C15 13.4 13.5 15.4 12 24C10.3 15.6 9 13.5 1 12C8.8 10.3 10.5 7.8 12 0Z"/></svg><span>雪团大冒险</span></a>
             </article>
-            <article id="snow" class="work snow-work" data-defer>
-                <img class="wash" src="art/snow-aurora.jpg" alt="" loading="lazy">
+            <article id="snow" class="work snow-work">
+                <img class="wash" src="art/snow-aurora.jpg" alt="" fetchpriority="low">
                 <div class="exhibit" aria-hidden="true">
                     <svg class="track-light" viewBox="0 0 800 600" fill="none">
                         <path d="M4 394C90 575 376 540 674 314S705 80 584 113"/>
@@ -122,7 +160,7 @@
                 </div>
                 <div class="cover">
                     <div class="edition"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13.6 8 15 10 23 12C15 13.4 13.5 15.4 12 24C10.3 15.6 9 13.5 1 12C8.8 10.3 10.5 7.8 12 0Z"/></svg>音乐跑酷</div>
-                    <h2><img src="art/snow-logo.png" alt="雪团大冒险" loading="lazy" width="552" height="368"></h2>
+                    <h2><img src="art/snow-logo.png" alt="雪团大冒险" fetchpriority="low" width="552" height="368"></h2>
                     <p>跟着鼓点，接住下一朵雪花。<br>穿过极光，从雪镇一路滚进星海。</p>
                     <div class="actions">
                         <a class="enter" href="snowball.html" aria-label="进入雪团大冒险">进入作品</a>
