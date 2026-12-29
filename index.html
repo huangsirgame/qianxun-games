@@ -7,15 +7,15 @@
     <title>乾浔工作室 · Qianxun Games</title>
     <meta name="description" content="乾浔是一间独立游戏工作室。沿着归燕的航迹，走进《四序令》的二十四节气，跟着《雪团大冒险》的节拍滑进星海。">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <script src="site.js?v=stream1"></script>
-    <link rel="stylesheet" href="fonts/index.css?v=stream1">
-    <link rel="stylesheet" href="base.css?v=stream1">
-    <link rel="stylesheet" href="film.css?v=stream1">
-    <link rel="stylesheet" href="studio.css?v=stream1">
-    <script defer src="film.js?v=stream1"></script>
-    <script defer src="water.js?v=stream1"></script>
-    <script defer src="studio.js?v=stream1"></script>
-    <script defer src="weather.js?v=stream1"></script>
+    <script src="site.js?v=cinema1"></script>
+    <link rel="stylesheet" href="fonts/index.css?v=cinema1">
+    <link rel="stylesheet" href="base.css?v=cinema1">
+    <link rel="stylesheet" href="film.css?v=cinema1">
+    <link rel="stylesheet" href="studio.css?v=cinema1">
+    <script defer src="film.js?v=cinema1"></script>
+    <script defer src="water.js?v=cinema1"></script>
+    <script defer src="studio.js?v=cinema1"></script>
+    <script defer src="weather.js?v=cinema1"></script>
 </head>
 <body class="index">
     <header>
@@ -31,11 +31,9 @@
             <a href="#works">游戏作品</a>
         </nav>
         <div class="tools">
-            <button class="icon" id="motion" aria-label="暂停动效" aria-pressed="false" title="暂停动效">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/><path d="M7 4.5L19 12 7 19.5Z"/></svg>
-            </button>
-            <button class="icon" id="fullscreen" aria-label="全屏浏览" title="全屏浏览" aria-pressed="false">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9V3.5H9m6 0h5.5V9m0 6v5.5H15m-6 0H3.5V15"/><path d="M9 3.5V9H3.5m17 0H15V3.5m0 17V15h5.5m-17 0H9v5.5"/></svg>
+            <button id="motion" aria-pressed="false" aria-label="性能模式" title="性能模式">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 18.2a10 10 0 1 1 17.6 0M5.9 10.4l1.2.75M12 7v1.5M18.1 10.4l-1.2.75"/><path class="needle" d="M12 15.5 8 12.4"/><circle cx="12" cy="15.5" r="1.55"/></svg>
+                <span>性能</span><i aria-hidden="true"></i>
             </button>
             <button class="icon" id="menu" aria-label="展开导航" aria-controls="navigation" aria-expanded="false">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M8 16h14"/><path d="M4 4l16 16M4 20 20 4"/></svg>
@@ -139,16 +137,6 @@
         <a href="sixuling-privacy.html">《四序令》隐私政策</a>
         <a class="top" href="#home" aria-label="回到顶部">回到顶部</a>
     </footer>
-    <dialog id="screening" aria-label="作品影片">
-        <div class="film-bar">
-            <div role="group" aria-label="选择影片">
-                <button data-film="trailer" aria-pressed="true">宣传片</button>
-                <button data-film="gameplay" aria-pressed="false">实机录屏</button>
-            </div>
-            <button class="icon close" aria-label="关闭视频" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
-        </div>
-        <video controls playsinline preload="none" aria-label="作品宣传片"></video>
-        <p class="film-error" role="status" hidden>视频暂时无法播放，请稍后再试。</p>
-    </dialog>
+    <dialog id="screening" aria-label="作品影片"></dialog>
 </body>
 </html>

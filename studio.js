@@ -4,18 +4,19 @@ const flight=document.querySelector('#flight')
 const signature=document.querySelector('.signature')
 const about=document.querySelector('.statement')
 const cue=document.querySelector('.descend')
-let w,h,night,flow
+let w,h,night,flow,light
 function sizeView() {
     const width=vista.clientWidth,height=vista.clientHeight
     const dark=document.documentElement.classList.contains('night')
-    const resized=width!==w||height!==h
+    const resized=width!==w||height!==h||light!==site.isStill()
     if (!resized&&night===dark) return
+    light=site.isStill()
     w=width
     h=height
     night=dark
     if (resized) for (const layer of [...planes,flight]) {
         const sharp=layer===flight
-        const density=Math.min(sharp?2:1.35,devicePixelRatio,Math.sqrt((sharp?2300000:1260000)/(w*h)))
+        const density=Math.min(sharp?2:1.35,devicePixelRatio,Math.sqrt((sharp?2300000:light?630000:1260000)/(w*h)))
         layer.width=Math.round(w*density)
         layer.height=Math.round(h*density)
         layer.getContext('2d').setTransform(density,0,0,density,0,0)
@@ -41,7 +42,7 @@ function camera(time,dt,dirty,still) {
     const small=portrait.matches
     const unit=Math.min(w,h*1.6)
     const a=time
-    if (dirty || time!==lastFlow) {
+    if (time!==lastFlow) {
         flow(a)
         lastFlow=time
     }
@@ -157,6 +158,7 @@ const refreshView=site.scene(vista,camera,true)
 sizeView()
 new ResizeObserver(sizeView).observe(vista)
 document.addEventListener('lightchange',sizeView)
+document.addEventListener('motionchange',sizeView)
 camera(0,0,true,site.isStill())
 
 for (const work of document.querySelectorAll('.work')) {

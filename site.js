@@ -1,22 +1,21 @@
-// Apply motion and fullscreen preferences before the first layout.
+// Resolve performance settings before the first layout.
 const site = (() => {
     const root = document.documentElement
     const reduce = matchMedia('(prefers-reduced-motion: reduce)')
     function isStill() { return root.classList.contains('still') }
-    function pausedAtStart() {
-        let paused = reduce.matches
+    function performanceMode() {
+        let light = reduce.matches || !!navigator.connection?.saveData
         try {
-            const choice = sessionStorage.getItem('qx-paused')
-            if (choice !== null) paused = choice === 'true'
+            const choice = sessionStorage.getItem('qx-performance')
+            if (choice !== null) light = choice === 'true'
         } catch {} // Storage may be unavailable when opened as a local file.
-        return paused
+        return light
     }
     function label(button, name) {
         button.title = name
         button.setAttribute('aria-label',name)
     }
-    root.classList.toggle('still',pausedAtStart())
-    root.classList.toggle('can-fullscreen',!!document.fullscreenEnabled)
+    root.classList.toggle('still',performanceMode())
     root.classList.add('js')
     if (root.classList.contains('studio')) {
         let alarm
@@ -74,7 +73,6 @@ const site = (() => {
         }
         const header = document.querySelector('header')
         const menu = document.querySelector('#menu')
-        const full = document.querySelector('#fullscreen')
         const motion = document.querySelector('#motion')
         const destinations = [...header.querySelectorAll('nav a[href^="#"]')].map(link => ({
             link, section:document.getElementById(link.hash.slice(1))
@@ -127,28 +125,15 @@ const site = (() => {
         })
         matchMedia('(max-width:850px)').onchange = () => menuState(false)
 
-        full.onclick = async () => {
-            try {
-                if (document.fullscreenElement) await document.exitFullscreen()
-                else await root.requestFullscreen()
-            } catch {
-                full.hidden = true
-            }
-        }
-        document.addEventListener('fullscreenchange', () => {
-            full.setAttribute('aria-pressed', String(!!document.fullscreenElement))
-            label(full,document.fullscreenElement ? '退出全屏' : '全屏浏览')
-        })
-
         function setStill(value) {
             root.classList.toggle('still',value)
             motion.setAttribute('aria-pressed',String(value))
-            label(motion, value ? '播放动效' : '暂停动效')
+            motion.title = value ? '关闭性能模式，恢复动效' : '开启性能模式，减少动效与预览流量'
             document.dispatchEvent(new Event('motionchange'))
         }
         function saveMotion(value) {
             setStill(value)
-            try { sessionStorage.setItem('qx-paused',String(value)) } catch {}
+            try { sessionStorage.setItem('qx-performance',String(value)) } catch {}
         }
         motion.onclick = () => saveMotion(!isStill())
         reduce.onchange = () => saveMotion(reduce.matches)
@@ -156,7 +141,7 @@ const site = (() => {
         addEventListener('scroll',updateNavigation,{passive:true})
         addEventListener('resize',updateNavigation)
         addEventListener('pageshow',e => {
-            if (e.persisted) setStill(pausedAtStart())
+            if (e.persisted) setStill(performanceMode())
             updateNavigation()
         })
         if (entry) {
