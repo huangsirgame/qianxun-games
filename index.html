@@ -44,7 +44,7 @@
         let arrivalLimit = setTimeout(arrive,14000)
     </script>
     <script defer src="site.js?v=clear2" onerror="document.addEventListener('DOMContentLoaded',arrive,{once:true})"></script>
-    <script defer src="film.js?v=clear1"></script>
+    <script defer src="film.js?v=star1"></script>
     <script defer src="water.js?v=cinema1"></script>
     <script defer src="studio.js?v=cinema1"></script>
     <script defer src="weather.js?v=cinema1"></script>
@@ -60,7 +60,7 @@
         <i aria-hidden="true"></i>
     </div>
     <link rel="stylesheet" href="fonts/index.css?v=cinema3">
-    <link rel="stylesheet" href="base.css?v=clear1">
+    <link rel="stylesheet" href="base.css?v=star1">
     <link rel="stylesheet" href="film.css?v=cinema3">
     <link rel="stylesheet" href="studio.css?v=cinema1">
     <header>
@@ -71,6 +71,9 @@
             <a href="#works">游戏作品</a>
         </nav>
         <div class="tools">
+            <button class="icon sound" id="music" aria-label="开启配乐" aria-pressed="false" title="开启配乐">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M15.5 8.8a4.8 4.8 0 0 1 0 6.4M18.5 5.6a9 9 0 0 1 0 12.8"/><path class="silent" d="m16 9.5 5 5m0-5-5 5"/></svg>
+            </button>
             <button id="motion" aria-pressed="false" aria-label="性能模式" title="性能模式">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 18.2a10 10 0 1 1 17.6 0M5.9 10.4l1.2.75M12 7v1.5M18.1 10.4l-1.2.75"/><path class="needle" d="M12 15.5 8 12.4"/><circle cx="12" cy="15.5" r="1.55"/></svg>
                 <span>性能</span><i aria-hidden="true"></i>
@@ -80,6 +83,7 @@
             </button>
         </div>
     </header>
+    <audio src="media/star-stream.mp3" preload="none" loop></audio>
     <main>
         <div class="journey">
             <div class="panorama" aria-hidden="true">

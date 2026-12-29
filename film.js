@@ -145,7 +145,7 @@ if (screening) {
         }
         music.onclick = () => setMuted(!track.paused)
         function unlock(event) {
-            if (!blocked || muted || screening.open || event.target.closest('#music,[data-watch],a')) return
+            if (!blocked || muted || screening.open || event.target.closest('#music,[data-watch],a:not([href^="#"])')) return
             syncTrack()
         }
         // Some browsers only allow audible playback during the first user gesture.

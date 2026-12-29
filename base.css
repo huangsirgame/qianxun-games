@@ -329,6 +329,10 @@ footer a:hover { color:#fff; }
     .brand { font-size:13px; }
     .icon { width:36px; }
 }
+@media (max-width:300px) {
+    header { padding-inline:10px; gap:4px; }
+    .brand { gap:5px; letter-spacing:0; }
+}
 @media (max-height:510px) and (orientation:landscape) {
     :root { --bar:54px; }
     .descend span { display:none; }
