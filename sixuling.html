@@ -8,9 +8,9 @@
     <meta name="description" content="从古树镇出发，随四位旅人踏遍二十四节气。春日挽弓，盛夏引雷，入秋挥刀，落雪出拳，寻回四季之轮。">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <script src="site.js?v=journey1"></script>
-    <link rel="stylesheet" href="fonts/sixuling.css?v=journey1">
-    <link rel="stylesheet" href="base.css?v=journey1">
-    <link rel="stylesheet" href="game.css?v=journey1">
+    <link rel="stylesheet" href="fonts/sixuling.css?v=edict3">
+    <link rel="stylesheet" href="base.css?v=edict3">
+    <link rel="stylesheet" href="game.css?v=edict3">
     <link rel="stylesheet" href="film.css?v=journey1">
     <script defer src="film.js?v=journey1"></script>
     <script defer src="weather.js?v=journey1"></script>
@@ -52,8 +52,10 @@
             <img class="hero-art" src="art/key.webp" width="1837" height="856" alt="" fetchpriority="high">
             <canvas class="weather" aria-hidden="true"></canvas>
             <div class="opening">
-                <h1 id="title"><span>四</span><span>序</span><span>令</span><img alt="" src="art/seal.webp"></h1>
-                <p>一令动四序，万物再逢春</p>
+                <div class="edict">
+                    <h1 id="title"><img src="art/sixuling-logo.webp" alt="四序令" width="1280" height="720" fetchpriority="high"></h1>
+                    <div class="motto"><img src="art/sixuling-motto.webp" alt="一令动四序·万物再逢春" width="1200" height="400" fetchpriority="high"></div>
+                </div>
                 <button data-watch="trailer" class="play-film" aria-haspopup="dialog"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="m18 14 12 8-12 8Z"/></svg>观看宣传片</button>
             </div>
             <a class="descend" href="#seasons" aria-label="继续向下浏览"><span>向下探索</span><svg viewBox="0 0 34 33" aria-hidden="true"><path d="M17 0v30M9 22l8 8 8-8"/></svg></a>
@@ -204,7 +206,10 @@
             <img src="art/lake.webp" alt="" loading="lazy">
             <canvas class="weather" data-kind="fire" aria-hidden="true"></canvas>
             <div>
-                <h2>四序令</h2>
+                <div class="edict">
+                    <h2><img src="art/sixuling-logo.webp" alt="四序令" width="1280" height="720" loading="lazy"></h2>
+                    <div class="motto"><img src="art/sixuling-motto.webp" alt="一令动四序·万物再逢春" width="1200" height="400" loading="lazy"></div>
+                </div>
                 <a class="to-game" href="https://www.taptap.cn/app/1213588" target="_blank" rel="noopener noreferrer">前往 TapTap <svg viewBox="0 0 48 18" aria-hidden="true" class="arrow"><path d="M1 9h44M37 1l9 8-9 8"/></svg></a>
             </div>
         </section>

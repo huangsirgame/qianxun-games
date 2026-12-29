@@ -30,6 +30,25 @@ button,a {
 button { cursor:pointer; border:0; margin:0; padding:0; background:none; }
 :focus-visible { outline:3px solid #ffbe4a; outline-offset:5px; }
 [hidden] { display:none!important; }
+/* The 198-unit title and 158-unit motto follow the in-game front page. */
+.edict { filter:drop-shadow(0 9px 18px #01132978); }
+.edict img { width:100%; height:auto; }
+.edict .motto {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    width:104%;
+    margin:-11.3% 0 0 -2%;
+}
+.motto img { width:76.7%; }
+.motto::before,.motto::after {
+    content:"";
+    width:9.2%;
+    height:clamp(1px,.18vw,3px);
+    background:linear-gradient(90deg,transparent,#ffcb64 86%,#ffeeb9);
+    box-shadow:0 1px 3px #00132c88;
+}
+.motto::after { transform:scaleX(-1); }
 ::selection { color:#001e31; background:#a2ebde; }
 :root.locating,.still { scroll-behavior:auto; }
 .still *,.still ::before,.still ::after {
