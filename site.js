@@ -17,7 +17,30 @@ const site = (() => {
     }
     root.classList.toggle('still',pausedAtStart())
     root.classList.toggle('can-fullscreen',!!document.fullscreenEnabled)
-    if (location.hash || isStill()) root.classList.remove('opening')
+    root.classList.add('js')
+    if (root.classList.contains('studio')) {
+        let alarm
+        function syncLight() {
+            clearTimeout(alarm)
+            const now = new Date()
+            const hour = now.getHours()
+            const night = hour < 6 || hour >= 18
+            if (root.classList.toggle('night',night) !== lastNight) {
+                lastNight = night
+                document.dispatchEvent(new Event('lightchange'))
+            }
+            if (document.hidden) return
+            const next = new Date(now)
+            if (hour >= 18) next.setDate(next.getDate()+1)
+            next.setHours(night ? 6 : 18,0,0,0)
+            alarm = setTimeout(syncLight,Math.max(1000,next-now))
+        }
+        let lastNight
+        syncLight()
+        addEventListener('pageshow',syncLight)
+        addEventListener('focus',syncLight)
+        document.addEventListener('visibilitychange',syncLight)
+    }
 
     // Anchor links should land before the deferred illustration scripts finish.
     const entry = location.hash
@@ -31,10 +54,6 @@ const site = (() => {
             link, section:document.getElementById(link.hash.slice(1))
         }))
         const paper = [...document.querySelectorAll('[data-header="ink"]')]
-        const scenery = new IntersectionObserver(entries => {
-            for (const entry of entries) entry.target.classList.toggle('offscreen',!entry.isIntersecting)
-        },{rootMargin:'48px 0px'})
-        for (const section of document.querySelectorAll('main > section')) scenery.observe(section)
         let current = destinations.find(item => item.link.hasAttribute('aria-current'))
         let pending = false
 
@@ -96,7 +115,6 @@ const site = (() => {
 
         function setStill(value) {
             root.classList.toggle('still',value)
-            if (value) root.classList.remove('opening')
             motion.setAttribute('aria-pressed',String(value))
             label(motion, value ? '播放动效' : '暂停动效')
             document.dispatchEvent(new Event('motionchange'))
@@ -128,5 +146,45 @@ const site = (() => {
             })
         } else updateNavigation()
     },{once:true})
-    return { isStill, label }
+    // Native scroll controls the camera. Stop continuous draws outside the viewport.
+    function scene(element,draw,continuous=false) {
+        let visible = false
+        let request = 0
+        let last = 0
+        let elapsed = 0
+        let dirty = true
+        function queue() {
+            if (visible && !document.hidden && !request) request = requestAnimationFrame(paint)
+        }
+        function update() {
+            dirty = true
+            queue()
+        }
+        function paint(now) {
+            request = 0
+            if (!visible || document.hidden) return
+            const still = isStill()
+            const repeat = continuous && !still
+            if (repeat && !dirty && now-last<30) return queue()
+            const dt = Math.min(.06,(now-last)/1000)
+            if (!still) elapsed += dt
+            last = now
+            const changed = dirty
+            dirty = false
+            const moving = draw(elapsed,dt,changed,still)
+            if (repeat || (moving && !still)) queue()
+        }
+        new IntersectionObserver(([entry])=>{
+            visible = entry.isIntersecting
+            if (visible) update()
+        },{rootMargin:'80px 0px'}).observe(element)
+        addEventListener('scroll',update,{passive:true})
+        addEventListener('resize',update)
+        addEventListener('pageshow',update)
+        document.addEventListener('motionchange',update)
+        document.addEventListener('visibilitychange',update)
+        return update
+    }
+    const clamp = n => Math.max(0,Math.min(1,n))
+    return { isStill, label, scene, clamp }
 })()

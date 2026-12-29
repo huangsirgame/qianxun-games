@@ -1,7 +1,7 @@
 // In the demonstration the actor's shoulders are near (200,150), feet near (200,252).
 // A burst lasts less than one attack, and never draws over the development capture.
-const strikes = (() => {
-    const ctx = document.querySelector('canvas.strike').getContext('2d')
+function stageEffects(canvas) {
+    const ctx = canvas.getContext('2d')
     let request
     function clear() {
         cancelAnimationFrame(request)
@@ -158,4 +158,4 @@ const strikes = (() => {
         paint(start)
     }
     return {play,clear}
-})()
+}

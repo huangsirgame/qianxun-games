@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0759b7">
+    <title>雪团大冒险 · 乾浔工作室</title>
+    <meta name="description" content="一根手指，沿着金线接住雪花。从无尽雪街滚入星海，和雪团一起挑战每天的九十秒雪道。">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <script src="site.js?v=journey1"></script>
+    <link rel="stylesheet" href="fonts/snowball.css?v=journey1">
+    <link rel="stylesheet" href="base.css?v=journey1">
+    <link rel="stylesheet" href="snow.css?v=journey1">
+    <link rel="stylesheet" href="film.css?v=journey1">
+    <script defer src="film.js?v=journey1"></script>
+    <script defer src="weather.js?v=journey1"></script>
+</head>
+<body class="snowball">
+    <header>
+        <a class="brand" href="index.html" aria-label="返回乾浔工作室首页"><svg aria-hidden="true" viewBox="140 174 940 930"><g fill="currentColor">
+    <path d="M271 881C113 741 134 521 292 361C417 234 617 163 802 242C626 188 425 284 326 424C235 553 230 716 320 800C268 820 257 847 271 881Z"/>
+    <path d="M924 220C935 277 947 291 1001 302C947 313 934 327 924 385C913 327 901 314 847 302C900 291 913 277 924 220Z"/>
+    <path fill="var(--river, #99DBE0)" d="M553 748C383 776 247 832 295 880C350 937 591 879 611 915C620 935 495 942 505 991C511 1028 611 1061 751 1049C872 1039 986 1029 1058 1070C969 975 715 1018 715 973C715 951 777 944 767 905C748 831 396 891 383 838C373 805 471 770 553 748Z"/>
+    <path d="M505 342C546 457 701 489 756 503Q782 509 794 520L786 531Q809 521 825 501C854 466 893 448 929 459L961 455C912 480 919 516 876 571C958 580 1053 749 1018 860C1005 746 865 686 779 685Q800 667 810 651C687 739 474 752 367 813C448 755 551 745 646 677C569 707 424 681 314 760C435 649 612 704 724 599Q696 610 668 601Q683 596 694 587C580 574 490 438 505 342Z"/>
+  </g></svg><span lang="en">Qianxun Games</span></a>
+        <nav id="navigation" aria-label="主导航">
+            <a href="index.html#works">全部作品</a>
+            <a href="#intro" aria-current="location">雪团大冒险</a>
+            <a href="#slope">雪道之旅</a>
+            <a href="#notes">开发手记</a>
+        </nav>
+        <div class="tools">
+            <button class="icon" id="motion" aria-label="暂停动效" aria-pressed="false" title="暂停动效">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/><path d="M7 4.5L19 12 7 19.5Z"/></svg>
+            </button>
+            <button class="icon" id="fullscreen" aria-label="全屏浏览" title="全屏浏览" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9V3.5H9m6 0h5.5V9m0 6v5.5H15m-6 0H3.5V15"/><path d="M9 3.5V9H3.5m17 0H15V3.5m0 17V15h5.5m-17 0H9v5.5"/></svg>
+            </button>
+            <button class="icon" id="menu" aria-label="展开导航" aria-controls="navigation" aria-expanded="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M8 16h14"/><path d="M4 4l16 16M4 20 20 4"/></svg>
+            </button>
+        </div>
+    </header>
+    <main>
+        <section id="intro" aria-labelledby="title">
+            <picture aria-hidden="true">
+                <source media="(max-aspect-ratio:1/1)" srcset="art/snow-descent.webp">
+                <img class="mountain" src="art/snow-cover.webp" width="2021" height="778" alt="" fetchpriority="high">
+            </picture>
+            <canvas class="weather" aria-hidden="true"></canvas>
+            <div class="snow-heading">
+                <h1 id="title"><span class="sr">雪团大冒险</span><img src="art/snow-logo.png" alt=""></h1>
+                <p>跟着鼓点，一路滚进星海！</p>
+                <button data-watch="trailer" class="play-film" aria-haspopup="dialog"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="m18 14 12 8-12 8Z"/></svg>观看宣传片</button>
+            </div>
+            <a class="descend" href="#slope" aria-label="继续向下浏览"><span>向下探索</span><svg viewBox="0 0 34 33" aria-hidden="true"><path d="M17 0v30M9 22l8 8 8-8"/></svg></a>
+        </section>
+        <section id="slope" aria-label="雪道之旅" data-header="ink">
+            <figure class="pan">
+                <img src="art/snow-skyline.jpg" alt="沿雪道从雪镇滑向极光的雪团" loading="lazy">
+                            <video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-preview="snowfall"></video>
+            </figure>
+        </section>
+        <section id="endless" class="track" aria-labelledby="endless-title">
+            <img class="route" src="art/snow-village.jpg" alt="" loading="lazy">
+            <img class="route alt" src="art/snow-sunset.jpg" alt="" loading="lazy">
+            <canvas class="weather" aria-hidden="true"></canvas>
+            <div class="illustrated">
+                <div class="direction">
+                    <div class="pal" aria-hidden="true"></div>
+                    <h2 id="endless-title">无尽雪街</h2>
+                    <p>顺着金线，连着接住四朵雪花。<br>蓝圈能撞，红圈要躲，别错过下一拍！</p>
+                </div>
+                <figure class="run">
+                    <img src="art/snow-run.webp" alt="在无尽雪街里连滑接雪花" loading="lazy">
+                            <video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-preview="drift"></video>
+                </figure>
+            </div>
+        </section>
+        <section id="sprint" class="track" aria-labelledby="sprint-title">
+            <img class="route" src="art/snow-aurora.jpg" alt="" loading="lazy">
+            <img class="route alt" src="art/snow-star.jpg" alt="" loading="lazy">
+            <canvas class="weather" aria-hidden="true"></canvas>
+            <div class="illustrated">
+                <div class="direction">
+                    <div class="pal" aria-hidden="true"></div>
+                    <h2 id="sprint-title">今日雪道</h2>
+                    <p>90 秒，360 拍，每天一条新雪道。<br>攒够八次精准，带着双倍狂热冲过终点。</p>
+                    <button data-watch="gameplay" class="play-film" aria-haspopup="dialog"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="m18 14 12 8-12 8Z"/></svg>观看实机录屏</button>
+                </div>
+                <figure class="run">
+                    <img src="art/snow-race.webp" alt="今日雪道最后十秒冲刺" loading="lazy">
+                            <video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1" data-preview="sprint"></video>
+                </figure>
+            </div>
+        </section>
+        <section id="notes" aria-labelledby="notes-title">
+            <h2 id="notes-title">开发手记</h2>
+            <div class="memo">
+                <article>
+                    <div class="pal" aria-hidden="true"></div>
+                    <h3>给手指让个位置</h3>
+                    <p>要是手指一直按着雪团，就看不见它接到雪花的那一刻。我让整片雪地都能感应横滑，手指放在画面下方也能带着它转弯。</p>
+                </article>
+                <article>
+                    <div class="pal" aria-hidden="true"></div>
+                    <h3>雪花和冰墙，谁先开口？</h3>
+                    <p>连滑的庆祝刚亮起来，迎面一堵冰墙。两件事撞在同一拍，我让冰墙先提醒你。等你安全躲开，再把这次险避算进去。</p>
+                </article>
+                <article>
+                    <div class="pal" aria-hidden="true"></div>
+                    <h3>最后十秒，还有四十八拍</h3>
+                    <p>今日雪道原来只有七十五秒。加出来的十五秒，给了起步、换道和冲刺各自的节奏。最后十秒，雪团要踩过四十八拍才撞开终点的旗带。</p>
+                </article>
+            </div>
+        </section>
+        <section id="play" aria-label="雪团大冒险游戏主页">
+            <img src="art/snow-skyline.jpg" alt="" loading="lazy">
+            <canvas class="weather" aria-hidden="true"></canvas>
+            <div class="settle">
+                <div class="pal" aria-hidden="true"></div>
+                <a class="to-game" href="https://www.taptap.cn/app/1224469" target="_blank" rel="noopener noreferrer">前往 TapTap <svg viewBox="0 0 48 18" aria-hidden="true" class="arrow"><path d="M1 9h44M37 1l9 8-9 8"/></svg></a>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <span>© 乾浔工作室 <span lang="en">Qianxun Games</span></span>
+        <a href="sixuling-privacy.html">《四序令》隐私政策</a>
+        <a class="top" href="#intro" aria-label="回到顶部"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 8-8 8 8M12 4v17"/></svg></a>
+    </footer>
+    <dialog id="screening" aria-label="雪团大冒险视频">
+        <div class="film-bar">
+            <div role="group" aria-label="选择影片">
+                <button data-film="trailer" aria-pressed="true">宣传片</button>
+                <button data-film="gameplay" aria-pressed="false">实机录屏</button>
+            </div>
+            <button class="icon close" aria-label="关闭视频" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5L19 19M19 5L5 19"/></svg></button>
+        </div>
+        <video controls playsinline preload="none" aria-label="雪团大冒险宣传片"></video>
+        <p class="film-error" role="status" hidden>视频暂时无法播放，请稍后再试。</p>
+    </dialog>
+</body>
+</html>
