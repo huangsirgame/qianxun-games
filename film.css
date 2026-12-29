@@ -149,6 +149,7 @@
 .running .start,#screening:not(.running) .stop { display:none; }
 .film-time,.film-duration { font:500 13px/1 Tide,sans-serif; font-variant-numeric:tabular-nums; }
 .film-duration { color:#c1d2de; }
+#screening .film-quality { font:600 12px/1 Tide,sans-serif; color:var(--accent); border-radius:8px; white-space:nowrap; }
 .film-seek {
     --played:0%;
     flex:1;
@@ -177,6 +178,7 @@
     .film-time,.film-duration { font-size:12px; }
 }
 @container (max-width:328px) {
+    .film-deck { gap:4px; padding-inline:5px; }
     #screening .film-switch svg { display:none; }
 }
 @media (max-aspect-ratio:1/1),(max-width:840px) {

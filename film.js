@@ -91,6 +91,7 @@ if (screening) {
             <span class="film-time">0:00</span>
             <input class="film-seek" type="range" min="0" max="0" value="0" step="any" aria-label="播放进度">
             <span class="film-duration">0:00</span>
+            <button class="film-quality">高清</button>
             <button class="film-sound sound" aria-label="静音" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M15.5 8.8a4.8 4.8 0 0 1 0 6.4M18.5 5.6a9 9 0 0 1 0 12.8"/><path class="silent" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
         </div>`
 
@@ -102,6 +103,12 @@ if (screening) {
     const elapsed = screening.querySelector('.film-time')
     const duration = screening.querySelector('.film-duration')
     const sound = screening.querySelector('.film-sound')
+    const quality = screening.querySelector('.film-quality')
+    let current
+    let light
+    let manual
+    let fallbackTimer
+    let stalls
 
     function setMuted(value) {
         muted = value
@@ -174,7 +181,7 @@ if (screening) {
     function playback() {
         screening.classList.toggle('running',!film.paused)
         site.label(play,film.ended ? '重新播放' : film.paused ? '播放' : '暂停')
-        if (film.paused) screening.classList.remove('loading')
+        if (film.paused) stopLoading()
     }
     function playFilm() {
         film.play().catch(error => {
@@ -184,15 +191,29 @@ if (screening) {
         })
     }
     film.onplay = film.onpause = film.onended = playback
-    film.onwaiting = () => screening.classList.add('loading')
-    film.onplaying = film.oncanplay = () => screening.classList.remove('loading')
+    function stopLoading() {
+        clearTimeout(fallbackTimer)
+        screening.classList.remove('loading')
+    }
+    film.onwaiting = () => {
+        if (!screening.open || film.paused) return
+        screening.classList.add('loading')
+        if (light || manual || film.seeking) return
+        // A slow first byte or repeated stalls can justify a smaller transfer.
+        clearTimeout(fallbackTimer)
+        const delay = !film.currentTime ? 4000 : ++stalls > 1 ? 450 : 1800
+        fallbackTimer = setTimeout(() => {
+            if (screening.open && !film.paused && !film.seeking && film.readyState < 3) switchQuality()
+        },delay)
+    }
+    film.onplaying = film.oncanplay = stopLoading
     film.onerror = () => {
         if (!screening.open) return
-        screening.classList.remove('loading')
+        stopLoading()
         filmError.hidden = false
     }
     film.onclick = play.onclick = () => {
-        if (film.error) showFilm(screening.querySelector('[aria-pressed=true][data-film]').dataset.film)
+        if (film.error) showFilm(current)
         else if (film.paused) playFilm()
         else film.pause()
     }
@@ -201,9 +222,19 @@ if (screening) {
         event.preventDefault()
         if (!event.repeat) play.click()
     }
-    function showFilm(name) {
+    function switchQuality() {
+        light = !light
+        showFilm(current,film.currentTime,!film.paused)
+    }
+    quality.onclick = () => {
+        manual = true
+        switchQuality()
+    }
+    function showFilm(name,at=0,autoplay=true) {
         const title = snow ? '雪团大冒险' : '四序令'
         if (!screening.open) {
+            manual = false
+            light = site.isStill() || !!connection?.saveData || ['slow-2g','2g','3g'].includes(connection?.effectiveType)
             screening.classList.toggle('snow-film',snow)
             screening.querySelector('.film-title').textContent = title
             screening.setAttribute('aria-label',title+'视频')
@@ -211,19 +242,27 @@ if (screening) {
             screening.showModal()
             syncCuts()
         }
-        const src = filmPath((snow ? 'snow-' : '')+name,snow)
+        const src = filmPath((snow ? 'snow-' : '')+name+(light ? '-lite' : ''),snow)
         if (film.getAttribute('src')===src && !film.error) {
             if (film.paused) playFilm()
             return
         }
+        stopLoading()
+        stalls = 0
+        current = name
+        quality.textContent = light ? '流畅' : '高清'
+        site.label(quality,light ? '当前流畅，切换至高清' : '当前高清，切换至流畅')
         filmError.hidden = true
         screening.classList.toggle('portrait',snow && name==='gameplay')
         films.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.film===name)))
         film.setAttribute('aria-label',title+(name==='trailer'?'宣传片':'实机录屏'))
         film.poster = 'art/'+(snow ? 'snow-' : 'sixuling-')+name+'.webp'
+        film.preload = 'auto'
         film.src = src
+        if (at) film.currentTime = at
         timeline()
-        playFilm()
+        if (autoplay) playFilm()
+        else playback()
     }
     for (const button of document.querySelectorAll('[data-watch]')) button.onclick = () => {
         if (button.dataset.game) snow = button.dataset.game==='snowball'
@@ -243,7 +282,8 @@ if (screening) {
     screening.onclose = () => {
         if (screening.open) return
         film.pause()
-        screening.classList.remove('loading','running')
+        stopLoading()
+        screening.classList.remove('running')
         film.removeAttribute('src')
         film.removeAttribute('poster')
         film.load()
