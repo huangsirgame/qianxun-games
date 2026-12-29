@@ -46,6 +46,11 @@ const site = (() => {
     const entry = location.hash
     if (entry) root.classList.add('locating')
     document.addEventListener('readystatechange',() => {
+        for (const img of document.querySelectorAll('.motto img,.passage img')) {
+            const reveal = () => img.parentElement.classList.add('illustrated')
+            if (img.complete && img.naturalWidth) reveal()
+            else img.addEventListener('load',reveal,{once:true})
+        }
         const header = document.querySelector('header')
         const menu = document.querySelector('#menu')
         const full = document.querySelector('#fullscreen')

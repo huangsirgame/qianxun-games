@@ -125,6 +125,7 @@
     font:500 1.25em/1 Folio,serif;
     letter-spacing:.04em;
 }
+.js .passage:not(.illustrated) img { visibility:hidden; }
 .passage:hover img { outline-color:currentColor; }
 .passage:hover { color:#f6ffff; }
 .snow-work { --light:#a6efff; --fog:#27adf0; }
