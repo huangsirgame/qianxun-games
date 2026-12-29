@@ -7,6 +7,7 @@
     <title>乾浔工作室 · Qianxun Games</title>
     <meta name="description" content="乾浔是一间独立游戏工作室。沿着归燕的航迹，走进《四序令》的二十四节气，跟着《雪团大冒险》的节拍滑进星海。">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preload" as="image" href="art/snow-crew.webp">
     <style>
         :root.arriving { overflow:hidden; overscroll-behavior:none; }
         .arriving :is(header,main,footer) { visibility:hidden; }
@@ -39,9 +40,10 @@
             document.documentElement.classList.remove('arriving')
             document.dispatchEvent(new Event('sceneready'))
         }
-        const arrivalLimit = setTimeout(arrive,14000)
+        const arrivalDeadline = performance.now()+28000
+        let arrivalLimit = setTimeout(arrive,14000)
     </script>
-    <script defer src="site.js?v=clear1" onerror="document.addEventListener('DOMContentLoaded',arrive,{once:true})"></script>
+    <script defer src="site.js?v=clear2" onerror="document.addEventListener('DOMContentLoaded',arrive,{once:true})"></script>
     <script defer src="film.js?v=clear1"></script>
     <script defer src="water.js?v=cinema1"></script>
     <script defer src="studio.js?v=cinema1"></script>

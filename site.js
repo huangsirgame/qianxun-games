@@ -46,14 +46,9 @@ const site = (() => {
         const meter = document.getElementById('arrival')
         if (!meter || !root.classList.contains('arriving')) return
         const images = [...document.querySelectorAll('main img')]
-        const sprites = new Set()
-        for (const node of document.querySelectorAll('.model,.flourish,.pal,.wing,.crew')) {
-            const url = getComputedStyle(node).backgroundImage.match(/url\("([^"]+)"\)/)
-            if (url) sprites.add(url[1])
-        }
-        for (const url of sprites) {
+        for (const sprite of document.querySelectorAll('link[rel=preload][as=image]')) {
             const image = new Image()
-            image.src = url
+            image.src = sprite.href
             images.push(image)
         }
         // An unavailable illustration must not trap a visitor on the opening screen.
@@ -61,6 +56,10 @@ const site = (() => {
         jobs.push(document.fonts.ready)
         let done = 0
         function advance() {
+            if (!root.classList.contains('arriving')) return
+            // Allow time for active transfers without waiting forever on a dead request.
+            clearTimeout(arrivalLimit)
+            arrivalLimit = setTimeout(arrive,Math.min(14000,arrivalDeadline-performance.now()))
             const value = Math.floor(++done/jobs.length*100)
             meter.setAttribute('aria-valuenow',value)
             meter.style.setProperty('--filled',value+'%')

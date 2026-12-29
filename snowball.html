@@ -7,6 +7,7 @@
     <title>雪团大冒险 · 乾浔工作室</title>
     <meta name="description" content="一根手指，沿着金线接住雪花。从无尽雪街滚入星海，和雪团一起挑战每天的九十秒雪道。">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preload" as="image" href="art/snow-friends.png">
     <style>
         :root.arriving { overflow:hidden; overscroll-behavior:none; }
         .arriving :is(header,main,footer) { visibility:hidden; }
@@ -39,9 +40,10 @@
             document.documentElement.classList.remove('arriving')
             document.dispatchEvent(new Event('sceneready'))
         }
-        const arrivalLimit = setTimeout(arrive,14000)
+        const arrivalDeadline = performance.now()+28000
+        let arrivalLimit = setTimeout(arrive,14000)
     </script>
-    <script defer src="site.js?v=clear1" onerror="document.addEventListener('DOMContentLoaded',arrive,{once:true})"></script>
+    <script defer src="site.js?v=clear2" onerror="document.addEventListener('DOMContentLoaded',arrive,{once:true})"></script>
     <script defer src="film.js?v=clear1"></script>
     <script defer src="weather.js?v=cinema1"></script>
 </head>
