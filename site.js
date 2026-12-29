@@ -131,13 +131,13 @@ const site = (() => {
             motion.title = value ? '关闭性能模式，恢复动效' : '开启性能模式，减少动效与预览流量'
             document.dispatchEvent(new Event('motionchange'))
         }
-        function saveMotion(value) {
+        motion.onclick = () => {
+            const value = !isStill()
             setStill(value)
             try { sessionStorage.setItem('qx-performance',String(value)) } catch {}
         }
-        motion.onclick = () => saveMotion(!isStill())
-        reduce.onchange = () => saveMotion(reduce.matches)
-        setStill(isStill())
+        reduce.onchange = () => setStill(performanceMode())
+        setStill(performanceMode())
         addEventListener('scroll',updateNavigation,{passive:true})
         addEventListener('resize',updateNavigation)
         addEventListener('pageshow',e => {
