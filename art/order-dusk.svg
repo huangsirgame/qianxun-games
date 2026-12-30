@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-160 0 1920 220">
+    <defs>
+        <linearGradient id="sky" x2="0" y2="1">
+            <stop stop-color="#fff4da"/>
+            <stop offset=".48" stop-color="#ffdaa1"/>
+            <stop offset="1" stop-color="#faaf70"/>
+        </linearGradient>
+        <linearGradient id="town" x2="0" y2="1">
+            <stop stop-color="#29726b"/>
+            <stop offset=".95" stop-color="#15534f"/>
+        </linearGradient>
+        <g id="house">
+            <path fill="#266762" d="M0 0h128v88H0z"/>
+            <path fill="#e4aa5c" d="M10 7h106v28H10z"/>
+            <path stroke="#266762" stroke-width="5" d="M19 6v30M29 6v30M39 6v30M54 6v30M64 6v30M74 6v30M89 6v30M99 6v30M109 6v30M8 15h109"/>
+            <path fill="#1b5a56" d="M-18-8q30 7 44-27h77q15 33 41 27l-8 13H-10z"/>
+            <path stroke="#50887a" stroke-width="4" stroke-linecap="round" fill="none" d="M-15-10q18 5 35-14m21-10h53m15 12q15 17 32 13"/>
+            <path fill="#205f5a" d="M-14 30q25 3 29-8h97q5 11 31 8l-7 12H-7z"/>
+        </g>
+        <g id="lamp">
+            <path stroke="#5f5845" stroke-width="3" d="M0-14v38"/>
+            <rect x="-6" y="-5" width="12" height="8" rx="2" fill="#683e2c"/>
+            <ellipse cy="8" rx="11" ry="12" fill="#f67742"/>
+            <ellipse cy="8" rx="6" ry="12" fill="#ffd276"/>
+            <path stroke="#ed983e" stroke-width="3" d="M0 20v8"/>
+        </g>
+    </defs>
+    <path fill="url(#sky)" d="M-160 0H1760V220H-160z"/>
+    <circle cx="819" cy="108" r="80" fill="#ffcf80" opacity=".45"/>
+    <circle cx="819" cy="108" r="63" fill="#fff6c8"/>
+    <path fill="#fff6de" d="M126 63q18-25 39-14 24-36 55-5 27-4 35 19Zm424 15q23-19 50-12 29-26 62-4 17-6 42 16Zm398-26q14-17 38-12 28-35 63-2 24-6 45 14zm399 14q11-28 44-21 19-42 58-10 21-8 39 6 26 1 40 25z"/>
+    <path stroke="#b48055" stroke-width="3.5" stroke-linecap="round" fill="none" d="M711 52q12-1 19 9 5-12 17-13m-68 22q7 0 11 5 4-7 11-8M919 76q9-4 16 4 4-7 15-7"/>
+    <path fill="#e1b481" d="M-160 56Q-24 8 144 95q157-67 286 9 135-36 273 15 98-29 179 0 127-53 228-20 145-92 303-25 222-66 347-12v158H-160Z"/>
+    <path fill="#9aa886" d="M-160 99Q-12 18 170 100t276 0q95-40 212 23t278 1q142-64 252-30t254-7Q1614 22 1760 103v117H-160Z"/>
+    <path fill="#568e80" d="M-160 96q85-56 214 9t279 7q88-30 160 4t212 15q123-15 223 1t224-28q73-25 154-1 99 29 180-8t274-1v126H-160Z"/>
+    <use href="#house" transform="translate(-114 68) scale(1.48)"/>
+    <use href="#house" transform="translate(91 119)"/>
+    <use href="#house" transform="translate(250 91) scale(1.23)"/>
+    <use href="#house" transform="translate(460 111) scale(.96)"/>
+    <use href="#house" transform="translate(627 144) scale(.68)"/>
+    <use href="#house" transform="translate(919 140) scale(.76)"/>
+    <use href="#house" transform="translate(1045 98) scale(1.08)"/>
+    <use href="#house" transform="translate(1234 120) scale(.94)"/>
+    <use href="#house" transform="translate(1390 84) scale(1.34)"/>
+    <use href="#house" transform="translate(1643 107) scale(1.12)"/>
+    <path fill="url(#town)" d="M-160 136Q-49 97 21 138q80-11 182 17 22-32 90-21t111 25q74-34 141-14 71 13 134 28t299-8q101-32 187-21 71 34 156 5t210-18q103 29 229 1v89H-160Z"/>
+    <path fill="none" stroke="#24534c" stroke-width="3" d="M28 68Q142 165 271 87M384 87Q442 151 493 107M562 105Q811 184 1078 89M1168 94Q1299 164 1442 91M1539 83Q1638 144 1749 104"/>
+    <use href="#lamp" x="77" y="112"/><use href="#lamp" x="218" y="119"/>
+    <use href="#lamp" x="433" y="132"/><use href="#lamp" x="608" y="129"/>
+    <use href="#lamp" x="696" y="146"/><use href="#lamp" x="939" y="140"/>
+    <use href="#lamp" x="1023" y="118"/><use href="#lamp" x="1194" y="115"/>
+    <use href="#lamp" x="1371" y="130"/><use href="#lamp" x="1606" y="123"/>
+</svg>

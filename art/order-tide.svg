@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 112" preserveAspectRatio="none">
+    <defs>
+        <linearGradient id="tide" x2="0" y2="1">
+            <stop stop-color="#194e59"/>
+            <stop offset=".9" stop-color="#051927"/>
+        </linearGradient>
+        <path id="glint" d="M0-9Q1-1 7 0 1 1 0 9-1 1-7 0-1-1 0-9" fill="#ffe49e"/>
+    </defs>
+    <path d="M0 6C180 9 269 70 451 39S748 37 887 48 1273-3 1440 14V112H0Z" fill="#f29c55"/>
+    <path d="M0 11C152 24 269 76 443 45S759 45 889 53 1290 4 1440 21V112H0Z" fill="#ffe4ab"/>
+    <path d="M0 18C207 34 268 80 459 50S718 47 881 58 1292 6 1440 27V112H0Z" fill="url(#tide)"/>
+    <path d="M-2 29Q123 46 199 63M333 74Q450 59 487 58M597 48Q651 44 713 55M940 70Q1150 42 1162 44M1328 37Q1372 30 1443 42" fill="none" stroke="#5d9c93" stroke-width="2" stroke-linecap="round"/>
+    <use href="#glint" x="132" y="68"/><use href="#glint" x="526" y="61"/>
+    <use href="#glint" x="547" y="69" transform="translate(273 35) scale(.5)"/>
+    <use href="#glint" x="970" y="83"/><use href="#glint" x="1216" y="51"/>
+</svg>

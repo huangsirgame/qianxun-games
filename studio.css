@@ -1,4 +1,4 @@
-/* The studio mark travels from open water into the two worlds. */
+/* The studio mark travels from open water into the game worlds. */
 .index { background:#061d32; --guide:#ffdd9c; }
 .journey { display:grid; grid-template-columns:minmax(0,1fr); position:relative; isolation:isolate; }
 .panorama {
@@ -90,7 +90,7 @@
     display:flex;
     align-items:flex-start;
     justify-content:center;
-    gap:clamp(36px,7vw,180px);
+    gap:clamp(24px,5vw,140px);
     margin-top:4svh;
 }
 .ideas a {
@@ -102,6 +102,7 @@
     font-size:clamp(16px,1.28vw,26px);
 }
 .ideas a+a { color:#91e4ff; }
+.ideas a[href="#order"] { color:#ffa67c; }
 .ideas svg {
     width:clamp(106px,9vw,194px);
     stroke:currentColor;
@@ -112,14 +113,14 @@
     filter:drop-shadow(0 0 10px currentColor);
     transition:transform .58s var(--ease);
 }
-.ideas :is(.lamp,.crystal) { fill:currentColor; }
+.ideas :is(.lamp,.crystal,.glow) { fill:currentColor; }
 .ideas a:hover svg,.ideas a:focus-visible svg { transform:translateY(-6px) scale(1.08); }
 .ideas span { font-family:Folio,serif; color:var(--paper); letter-spacing:.06em; }
 .ideas br { display:none; }
 .ideas b { font-size:.9em; letter-spacing:.17em; font-weight:500; }
 #works {
     overflow:clip;
-    background:linear-gradient(#051b31,#05243e 28%,#071c38 44%,#102963 79%,#051927);
+    background:linear-gradient(#051b31,#05243e 19%,#071c38 30%,#102963 52%,#111f38 66%,#5a2a30 86%,#051927);
 }
 .work {
     position:relative;
@@ -149,6 +150,7 @@
     position:absolute;
     inset:0;
     z-index:-1;
+    mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);
     background:radial-gradient(ellipse 54% 58% at 15% 55%,#02162cf0,transparent);
 }
 .cover { width:max-content; text-shadow:0 3px 18px #0217288a; }
@@ -200,7 +202,8 @@
 }
 .passage::before { content:""; width:2.7em; height:1px; background:linear-gradient(90deg,transparent,currentColor); }
 .passage:hover { color:white; }
-.snow-work { --light:#acf4ff; padding-bottom:var(--bar); }
+.snow-work { --light:#acf4ff; }
+.snow-work .passage { color:#ffd4a1; }
 .snow-work::before { background:radial-gradient(ellipse 52% 78% at 80% 54%,#021535ee,#081d4aaa 46%,transparent); }
 .snow-work .cover { margin-left:auto; }
 .snow-work h2 { width:min(23vw,32svh,425px); aspect-ratio:3/2; margin:2.2svh 0; }
@@ -233,6 +236,28 @@
 .track-light { position:absolute; inset:0; width:100%; mask-image:linear-gradient(90deg,transparent,#000 16%,#000 88%,transparent); stroke:#8cf3ffcb; stroke-width:2; filter:drop-shadow(0 0 10px #33bdff); }
 .track-light path+path { stroke:#ffe6bd88; stroke-dasharray:2 10; animation:trace 6s linear infinite; }
 @keyframes trace { to { stroke-dashoffset:-120; } }
+.order-work { --light:#ffda96; }
+.order-work .wash { opacity:.44; object-position:center 42%; }
+.order-work::before { background:radial-gradient(ellipse 68% 65% at 15% 52%,#301622fa 12%,#421d2acf 44%,transparent 80%); }
+.order-work .exhibit { width:min(47vw,86svh,904px); right:calc(var(--edge) - 2vw); aspect-ratio:704/514; }
+.order-work .exhibit img,.order-work h2 img { width:100%; height:auto; }
+.order-work .exhibit img { filter:drop-shadow(0 28px 24px #30111d59); }
+.order-work .steam {
+    position:absolute;
+    left:13%;
+    top:39%;
+    width:11%;
+    fill:none;
+    stroke:#ffefcf;
+    stroke-width:6;
+    stroke-linecap:round;
+    animation:simmer 3.8s infinite ease-in-out;
+}
+@keyframes simmer { 0%,100% { opacity:.36; translate:0 4%; } 50% { opacity:.9; translate:-3% -9%; } }
+.order-work h2 { width:min(31vw,53svh,624px); margin:3svh 0 3svh -.6vw; filter:drop-shadow(0 8px 14px #37161560); }
+.order-work p { font-family:Tide,sans-serif; color:#fff6e1; }
+.order-work .enter { background:#ffda96; color:#50212a; }
+.order-work .enter:hover { background:#ffefcf; }
 :root:not(.js) .river-shade { opacity:.58; }
 @media (max-width:1120px) and (orientation:landscape) {
     .work { --edge:6.5vw; }
@@ -252,11 +277,7 @@
     .statement { width:100%; padding-top:6svh; }
     .statement h2 { font-size:clamp(46px,9.6vw,70px); }
     .statement p { font-size:clamp(16px,3.45vw,20px); letter-spacing:.03em; }
-    .ideas { gap:4vw; }
-    .ideas a { width:43vw; text-wrap:balance; }
-    .ideas br { display:block; }
-    .ideas span { line-break:strict; letter-spacing:.02em; }
-    .ideas svg { width:min(26vw,130px); }
+    .ideas svg { width:min(22vw,130px); }
     .work {
         --edge:var(--gutter);
         display:flex;
@@ -274,6 +295,8 @@
         margin-top:2svh;
     }
     .snow-work .exhibit { width:min(90vw,55svh); transform:translate(-2%,calc(var(--travel)*-15px)); }
+    .order-work .exhibit { width:min(88vw,50svh); transform:translateY(calc(var(--travel)*-15px)); }
+    .order-work h2 { width:min(66vw,32svh); margin:1.7svh auto; }
     .cover,.snow-work .cover { text-align:center; margin:0; }
     .cover .edict { width:min(69vw,29svh); margin:1.5svh auto; }
     .edition { justify-content:center; gap:12px; font-size:14px; }
@@ -301,6 +324,8 @@
     .work { min-height:100svh; padding-block:64px 54px; }
     .work .cover { max-width:48vw; }
     .snow-work .exhibit { left:0; width:49vw; }
+    .order-work .exhibit { right:3vw; width:46vw; }
+    .order-work h2 { width:min(34vw,54svh); margin:1.5svh 0; }
     .cover .edict { margin:.75svh 0; width:min(30vw,46svh); }
     .edition { font-size:14px; }
     .cover p { line-height:1.68; font-size:16px; letter-spacing:0; }
@@ -320,11 +345,22 @@
     .work { gap:0; padding-block:68px 58px; }
     .work .exhibit { margin:0; width:min(115vw,52svh); }
     .snow-work .exhibit { width:min(86vw,46svh); }
+    .order-work .exhibit { width:min(84vw,46svh); }
     .cover .edict { width:min(58vw,28svh); margin-block:.6svh; }
     .cover p { line-height:1.56; }
     .actions { margin-top:1.75svh; }
     .passage { bottom:5px; }
-    .ideas { gap:8vw; margin-top:2svh; }
+    .ideas { margin-top:2svh; }
+}
+@media (max-width:1120px) {
+    .ideas { gap:1vw; }
+    .ideas a { width:31vw; font-size:clamp(14px,3.7vw,18px); }
+    .ideas b { font-size:1em; letter-spacing:.08em; }
+    .ideas br { display:block; }
+    .ideas span { line-break:strict; letter-spacing:0; }
+}
+@media (max-width:315px) {
+    .ideas span { display:none; }
 }
 @media (max-width:360px) {
     .signature p,.statement p { letter-spacing:0; }

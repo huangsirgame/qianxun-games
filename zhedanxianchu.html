@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#ffe7af">
+    <title>这单先出 · 乾浔工作室</title>
+    <meta name="description" content="《这单先出》是乾浔工作室的休闲益智微信小游戏。跟着橘子猫摆摊，在 12 个摊位上安排 96 道食物的出餐顺序。看看实机里的连送技巧，认识 19 位店长。">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preload" as="image" href="art/order-chef.webp">
+    <style>
+        :root.arriving { overflow:hidden; overscroll-behavior:none; }
+        .arriving :is(header,main,footer) { visibility:hidden; }
+        #arrival {
+            position:fixed; inset:0; z-index:1000; display:grid; place-content:center; justify-items:center;
+            color:#fffbdf; background:radial-gradient(ellipse at 50% 44%,#ba5c33 0%,#903b27 44%,#5b261e 100%);
+            opacity:0; visibility:hidden; pointer-events:none; transition:opacity .35s,visibility 0s .35s;
+        }
+        .arriving #arrival { opacity:1; visibility:visible; pointer-events:auto; transition:none; }
+        #arrival svg { width:clamp(98px,17vmin,150px); filter:drop-shadow(0 2px 26px #ffc4674f); }
+        #arrival i { width:clamp(168px,28vmin,250px); height:1px; margin:clamp(26px,5vmin,44px) 0 18px; background:#fff1b642; }
+        #arrival i::before {
+            content:""; display:block; width:var(--filled,0%); height:100%;
+            background:linear-gradient(90deg,#ffab58,#fff2cc 80%,#ffeabe); box-shadow:0 0 10px #ffcc78; transition:width .22s;
+        }
+        #arrival i::after {
+            content:""; position:relative; display:block; left:var(--filled,0%); width:12px; height:12px; margin:-6.5px 0 0 -6px;
+            background:currentColor; clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%); transition:left .22s;
+        }
+        #arrival::after { content:attr(aria-valuenow) "%"; font:14px/1 Georgia,serif; font-variant-numeric:tabular-nums; letter-spacing:.16em; color:#fff5de; }
+        @media (prefers-reduced-motion:no-preference) {
+            .arriving #arrival path:nth-child(2) { transform-box:fill-box; transform-origin:center; animation:glint 1.4s ease-in-out infinite alternate; }
+            @keyframes glint { from { opacity:.48; transform:scale(.72); } to { opacity:1; transform:scale(1.12); } }
+        }
+    </style>
+    <script>
+        document.documentElement.classList.add('arriving')
+        function arrive() {
+            clearTimeout(arrivalLimit)
+            document.documentElement.classList.remove('arriving')
+            document.dispatchEvent(new Event('sceneready'))
+        }
+        const arrivalDeadline = performance.now()+28000
+        let arrivalLimit = setTimeout(arrive,14000)
+    </script>
+    <script defer src="site.js?v=clear2" onerror="document.addEventListener('DOMContentLoaded',arrive,{once:true})"></script>
+    <script defer src="film.js?v=order1"></script>
+    <script defer src="order.js?v=order1"></script>
+</head>
+<body class="order" data-game="order">
+    <div id="arrival" role="progressbar" aria-label="正在准备画面" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <svg aria-hidden="true" viewBox="140 174 940 930"><g id="qx-mark" fill="currentColor">
+    <path d="M271 881C113 741 134 521 292 361C417 234 617 163 802 242C626 188 425 284 326 424C235 553 230 716 320 800C268 820 257 847 271 881Z"/>
+    <path d="M924 220C935 277 947 291 1001 302C947 313 934 327 924 385C913 327 901 314 847 302C900 291 913 277 924 220Z"/>
+    <path fill="var(--river, #99DBE0)" d="M553 748C383 776 247 832 295 880C350 937 591 879 611 915C620 935 495 942 505 991C511 1028 611 1061 751 1049C872 1039 986 1029 1058 1070C969 975 715 1018 715 973C715 951 777 944 767 905C748 831 396 891 383 838C373 805 471 770 553 748Z"/>
+    <path d="M505 342C546 457 701 489 756 503Q782 509 794 520L786 531Q809 521 825 501C854 466 893 448 929 459L961 455C912 480 919 516 876 571C958 580 1053 749 1018 860C1005 746 865 686 779 685Q800 667 810 651C687 739 474 752 367 813C448 755 551 745 646 677C569 707 424 681 314 760C435 649 612 704 724 599Q696 610 668 601Q683 596 694 587C580 574 490 438 505 342Z"/>
+  </g></svg>
+        <i aria-hidden="true"></i>
+    </div>
+    <link rel="stylesheet" href="fonts/order.css?v=order1">
+    <link rel="stylesheet" href="base.css?v=star1">
+    <link rel="stylesheet" href="order.css?v=order2">
+    <link rel="stylesheet" href="film.css?v=order1">
+    <header>
+        <a class="brand" href="index.html" aria-label="返回乾浔工作室首页"><svg aria-hidden="true" viewBox="140 174 940 930"><use href="#qx-mark"/></svg><span lang="en">Qianxun Games</span></a>
+        <nav id="navigation" aria-label="主导航">
+            <a href="index.html#works">全部作品</a>
+            <a href="#intro" aria-current="location">这单先出</a>
+            <a href="#serve">出餐诀窍</a>
+            <a href="#stalls">风味小街</a>
+            <a href="#managers">店长小馆</a>
+        </nav>
+        <div class="tools">
+            <button class="icon sound" id="music" aria-label="开启配乐" aria-pressed="false" title="开启配乐">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M15.5 8.8a4.8 4.8 0 0 1 0 6.4M18.5 5.6a9 9 0 0 1 0 12.8"/><path class="silent" d="m16 9.5 5 5m0-5-5 5"/></svg>
+            </button>
+            <button id="motion" aria-pressed="false" aria-label="性能模式" title="性能模式">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.2 18.2a10 10 0 1 1 17.6 0M5.9 10.4l1.2.75M12 7v1.5M18.1 10.4l-1.2.75"/><path class="needle" d="M12 15.5 8 12.4"/><circle cx="12" cy="15.5" r="1.55"/></svg>
+                <span>性能</span><i aria-hidden="true"></i>
+            </button>
+            <button class="icon" id="menu" aria-label="展开导航" aria-controls="navigation" aria-expanded="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h20M8 16h14"/><path d="M4 4l16 16M4 20 20 4"/></svg>
+            </button>
+        </div>
+    </header>
+    <main>
+        <section id="intro" aria-labelledby="title">
+            <img class="street" src="art/order-market.webp" alt="" fetchpriority="high" width="1800" height="2080">
+            <div class="shop-title">
+                <h1 id="title"><img src="art/order-logo.webp" width="1440" height="570" alt="这单先出" fetchpriority="high"></h1>
+                <p>一杯豆浆，两张订单，先给哪桌？</p>
+                <div class="watch">
+                    <button data-watch="trailer" class="play-film" aria-haspopup="dialog"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="m18 14 12 8-12 8Z"/></svg>观看宣传片</button>
+                    <button data-watch="gameplay" class="replay" aria-haspopup="dialog"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="5" width="24" height="18" rx="4"/><path d="M6 11h16M6 17h16M9 5v6m5-6v6m5-6v6M9 17v6m5-6v6m5-6v6"/></svg>实机录屏</button>
+                </div>
+            </div>
+            <img class="chef" src="art/order-chef.webp" width="1200" height="1200" fetchpriority="high" alt="戴着厨师帽的橘子猫店长举起木勺">
+            <div class="counter" aria-hidden="true">
+                <img class="breakfast" src="art/order-breakfast.webp" width="1560" height="570" alt="">
+                <img class="utensils" src="art/order-jar.webp" width="360" height="432" alt="">
+            </div>
+            <a class="descend" href="#serve" aria-label="继续向下浏览"><span>向下探索</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13.6 8 15 10 23 12C15 13.4 13.5 15.4 12 24C10.3 15.6 9 13.5 1 12C8.8 10.3 10.5 7.8 12 0Z"/></svg></a>
+        </section>
+        <section id="serve" aria-labelledby="serve-title" data-header="ink">
+            <div class="plates">
+                <img src="art/order-orders.webp" alt="两位客人都要豆浆，最下排正好有豆浆和油条" width="720" height="1280" fetchpriority="low">
+                <img src="art/order-combo.webp" alt="先送豆浆和油条，接连送出两单，腾空暂存盘" width="720" height="1280" fetchpriority="low">
+            </div>
+            <div class="recipe">
+                <p class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13.6 8 15 10 23 12C15 13.4 13.5 15.4 12 24C10.3 15.6 9 13.5 1 12C8.8 10.3 10.5 7.8 12 0Z"/></svg>微信小游戏 · 休闲益智</p>
+                <h2 id="serve-title">油条这单先出！</h2>
+                <p>两桌都点了豆浆，一桌配油条，一桌配包子。每列只能先拿最下边的那份。油条就在手边，要拿包子还得先拿走玉米。</p>
+                <p>把豆浆和油条先送走。下一位客人恰好想吃暂存盘里的茶叶蛋和饭团，两单连着出，盘子也空了。</p>
+                <button data-watch="gameplay" class="play-film" aria-haspopup="dialog"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="m18 14 12 8-12 8Z"/></svg>看连送实录</button>
+            </div>
+        </section>
+        <section id="stalls" aria-labelledby="stalls-title">
+            <div class="menu-head">
+                <h2 id="stalls-title">从早市逛到夜市</h2>
+                <p>12 个摊位，96 道食物，1,440 个主线关卡。<br>换个摊位，看看今天卖什么。</p>
+            </div>
+            <div class="stall">
+                <div class="stall-tools">
+                    <label class="sign">
+                        <select id="stall-name" aria-label="选择摊位">
+                            <option>晨光早点</option>
+                            <option>麦香烘焙</option>
+                            <option>铃兰果铺</option>
+                            <option>小满茶座</option>
+                            <option>巷口面馆</option>
+                            <option>海风寿司</option>
+                            <option>炭火串铺</option>
+                            <option>雪顶冰室</option>
+                            <option>山城火锅</option>
+                            <option>桂花点心</option>
+                            <option>落日小馆</option>
+                            <option>星灯甜屋</option>
+                        </select>
+                    </label>
+                    <button type="button" id="next-stall">逛下一摊</button>
+                </div>
+                <div class="menus" aria-live="polite" aria-atomic="true">
+                    <div class="menu" style="--row:0;--tint:#933933">
+                        <ul aria-label="晨光早点菜单"><li>豆浆</li><li>油条</li><li>包子</li><li>茶叶蛋</li><li>饭团</li><li>玉米</li><li>烧麦</li><li>葱油饼</li></ul>
+                        <p>趁热吃，今天也有好事发生。</p>
+                    </div>
+                    <div class="menu" style="--row:1;--tint:#90432D" hidden>
+                        <ul aria-label="麦香烘焙菜单"><li>牛角包</li><li>法棍</li><li>吐司</li><li>甜甜圈</li><li>菠萝包</li><li>蝴蝶酥</li><li>蛋挞</li><li>夹心包</li></ul>
+                        <p>第一炉面包，刚好赶上早班车。</p>
+                    </div>
+                    <div class="menu" style="--row:2;--tint:#276449" hidden>
+                        <ul aria-label="铃兰果铺菜单"><li>苹果</li><li>香蕉</li><li>西瓜</li><li>葡萄</li><li>雪梨</li><li>菠萝</li><li>蜜桃</li><li>橙子</li></ul>
+                        <p>今天的果篮里，装满了阳光。</p>
+                    </div>
+                    <div class="menu" style="--row:3;--tint:#205966" hidden>
+                        <ul aria-label="小满茶座菜单"><li>珍珠奶茶</li><li>柠檬水</li><li>抹茶</li><li>拿铁</li><li>花茶</li><li>椰青</li><li>莓果冰</li><li>汽水</li></ul>
+                        <p>走累了就在窗边坐一会儿。</p>
+                    </div>
+                    <div class="menu" style="--row:4;--tint:#844327" hidden>
+                        <ul aria-label="巷口面馆菜单"><li>牛肉面</li><li>馄饨</li><li>荷包蛋</li><li>火腿肠</li><li>小青菜</li><li>鱼丸</li><li>凉面</li><li>肉夹馍</li></ul>
+                        <p>面要筋道，汤要慢慢熬。</p>
+                    </div>
+                    <div class="menu" style="--row:5;--tint:#2B5074" hidden>
+                        <ul aria-label="海风寿司菜单"><li>三文鱼</li><li>海苔卷</li><li>鲜虾握</li><li>玉子烧</li><li>鱼籽军舰</li><li>章鱼烧</li><li>稻荷寿司</li><li>三色团子</li></ul>
+                        <p>海风把小渔船一路送到岸边。</p>
+                    </div>
+                    <div class="menu" style="--row:6;--tint:#863540" hidden>
+                        <ul aria-label="炭火串铺菜单"><li>羊肉串</li><li>鸡翅</li><li>烤香菇</li><li>烤虾</li><li>烤鱿鱼</li><li>烤茄子</li><li>甜椒</li><li>年糕串</li></ul>
+                        <p>撒一把孜然，隔壁街也闻得到。</p>
+                    </div>
+                    <div class="menu" style="--row:7;--tint:#375590" hidden>
+                        <ul aria-label="雪顶冰室菜单"><li>甜筒</li><li>冰棒</li><li>芒果冰</li><li>蓝莓沙冰</li><li>布丁</li><li>果冻</li><li>圣代</li><li>冰皮饼</li></ul>
+                        <p>最热的午后，来一口清凉。</p>
+                    </div>
+                    <div class="menu" style="--row:8;--tint:#862E35" hidden>
+                        <ul aria-label="山城火锅菜单"><li>肥牛卷</li><li>藕片</li><li>金针菇</li><li>豆腐</li><li>虾滑</li><li>娃娃菜</li><li>红辣椒</li><li>南瓜</li></ul>
+                        <p>咕嘟咕嘟，等大家都到齐。</p>
+                    </div>
+                    <div class="menu" style="--row:9;--tint:#793944" hidden>
+                        <ul aria-label="桂花点心菜单"><li>桂花糕</li><li>月饼</li><li>青团</li><li>糖葫芦</li><li>粽子</li><li>汤圆</li><li>桃花酥</li><li>麻团</li></ul>
+                        <p>糖桂花封在罐子里，秋天就留住了。</p>
+                    </div>
+                    <div class="menu" style="--row:10;--tint:#954834" hidden>
+                        <ul aria-label="落日小馆菜单"><li>汉堡</li><li>薯条</li><li>炸鸡腿</li><li>披萨</li><li>意面</li><li>沙拉</li><li>牛排</li><li>螃蟹</li></ul>
+                        <p>夕阳刚好把餐桌染成橘子色。</p>
+                    </div>
+                    <div class="menu" style="--row:11;--tint:#743968" hidden>
+                        <ul aria-label="星灯甜屋菜单"><li>草莓蛋糕</li><li>曲奇</li><li>马卡龙</li><li>纸杯蛋糕</li><li>巧克力</li><li>华夫饼</li><li>泡芙</li><li>瑞士卷</li></ul>
+                        <p>甜蜜的一天，值得小小庆祝。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="managers" aria-labelledby="manager-title" data-header="ink">
+            <div class="portrait-caption">
+                <p class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13.6 8 15 10 23 12C15 13.4 13.5 15.4 12 24C10.3 15.6 9 13.5 1 12C8.8 10.3 10.5 7.8 12 0Z"/></svg>店长小馆</p>
+                <h2 id="manager-title">今天谁掌勺？</h2>
+                <p>橘子猫守着第一笼包子，芝麻鼠听得见芝麻爆开的声音。<br>19 位店长都有自己的招牌色，换一位，摊子的遮阳篷也跟着换色。</p>
+                <button data-watch="manager" class="play-film" aria-haspopup="dialog"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="m18 14 12 8-12 8Z"/></svg>看芝麻鼠上岗</button>
+            </div>
+            <img class="lineup" src="art/order-lineup.webp" width="2700" height="750" alt="青柠龙、芝麻鼠、橘子猫、蜜桃兔和星海鲸五位店长" fetchpriority="low">
+        </section>
+    </main>
+    <footer>
+        <span>© 乾浔工作室 <span lang="en">Qianxun Games</span></span>
+        <a href="sixuling-privacy.html">《四序令》隐私政策</a>
+        <a class="next-game" href="sixuling.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13.6 8 15 10 23 12C15 13.4 13.5 15.4 12 24C10.3 15.6 9 13.5 1 12C8.8 10.3 10.5 7.8 12 0Z"/></svg>四序令</a>
+        <a class="top" href="#intro" aria-label="回到顶部">回到顶部</a>
+    </footer>
+    <audio src="media/order.mp3" preload="none" loop></audio>
+    <dialog id="screening" aria-label="这单先出视频"></dialog>
+</body>
+</html>

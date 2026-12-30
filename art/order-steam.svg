@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 144" preserveAspectRatio="none">
+    <defs>
+        <linearGradient id="haze" x2="0" y2="1">
+            <stop stop-color="#ffe7aa" stop-opacity="0"/>
+            <stop offset=".52" stop-color="#ffdfa3" stop-opacity=".56"/>
+            <stop offset=".82" stop-color="#fff4da"/>
+        </linearGradient>
+        <linearGradient id="mist" x2="0" y2="1">
+            <stop stop-color="#fffcec"/>
+            <stop offset=".84" stop-color="#fff4da"/>
+        </linearGradient>
+    </defs>
+    <path fill="url(#haze)" d="M0 0h1440v144H0z"/>
+    <path fill="#ffe8b6" d="M0 45q52-30 102 7c36-47 114-48 148 10q47-30 89 8c53-44 108-34 140 10q44-28 95-11c92 34 196 30 265 2q50-21 109 3c36-52 119-52 161-13q45-23 87 3c25-49 113-66 160-16q40-24 84-21v117H0Z"/>
+    <path fill="url(#mist)" d="M0 41C47 26 78 48 97 71q59-32 108 16c48-32 98-30 139-1 23-28 73-37 108-3q33-22 75-4c27-28 88-30 117 4q28-9 62 10 45-20 91-5c45-47 119-43 146 1q47-25 82-5c23-26 77-28 104-5q54-39 111 1c26-38 89-40 117-14q36-31 83-31v109H0Z"/>
+    <g stroke="#ffd89a" stroke-linecap="round" stroke-width="4" opacity=".74" fill="none">
+        <path d="M41 92h93c31 0 27-27 10-27-13 0-13 15-4 15M94 104h89"/>
+        <path d="M580 108h-48c-21 0-21-22-7-22 10 0 10 11 4 11M573 94h52"/>
+        <path d="M960 106h102c25 0 23-23 7-23-10 0-12 12-3 12m40 11h42"/>
+        <path d="M1268 94h69m-37 12h84"/>
+    </g>
+</svg>

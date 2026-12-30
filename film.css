@@ -58,6 +58,12 @@
     box-shadow:0 36px 110px #010a15aa,0 5px 26px #01091355;
 }
 #screening.snow-film { --accent:#9eeaff; --shade:#1a3563; --rim:#a3dafa5c; }
+#screening.order-film {
+    --accent:#ffdc96;
+    --shade:#783627;
+    --rim:#ffce9666;
+    --available:calc(94dvh - var(--top) - var(--bottom));
+}
 #screening::backdrop { background:#010916cb; backdrop-filter:blur(10px) saturate(.72); }
 .still #screening::backdrop { backdrop-filter:none; }
 #screening[open] { animation:enter-screen .31s var(--ease); }
@@ -109,6 +115,18 @@
 #screening video:focus-visible { outline-offset:-3px; }
 #screening.portrait { width:min(94vw,max(280px,calc(var(--available)*9/17))); }
 #screening.portrait video { aspect-ratio:9/17; max-height:var(--available); }
+#screening.order-film.portrait { width:min(94vw,max(280px,calc(var(--available)*9/16))); }
+#screening.order-film video { aspect-ratio:9/16; }
+#screening.order-film .film-brand { display:none; }
+#screening.order-film .film-switch { position:static; transform:none; }
+#screening.order-film .film-switch button { padding-inline:clamp(6px,3cqw,15px); }
+@container (max-width:490px) {
+    #screening.order-film .film-switch svg { display:none; }
+}
+@container (max-width:350px) {
+    #screening.order-film .film-switch { gap:0; }
+    #screening.order-film .film-switch button { padding-inline:7px; letter-spacing:0; }
+}
 #screening.loading .projector::before,#screening:not(.running) .projector::before {
     content:"";
     position:absolute;

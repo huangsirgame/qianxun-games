@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 168">
+    <defs>
+        <linearGradient id="air" x2="0" y2="1">
+            <stop stop-color="#15534f"/>
+            <stop offset=".9" stop-color="#45938a"/>
+        </linearGradient>
+        <linearGradient id="glow" x2="0" y2="1">
+            <stop stop-color="#ffdf9d"/>
+            <stop offset=".83" stop-color="#fff4d6"/>
+        </linearGradient>
+        <radialGradient id="light">
+            <stop stop-color="#fff5ac" stop-opacity=".7"/>
+            <stop offset="1" stop-color="#ffac4e" stop-opacity="0"/>
+        </radialGradient>
+        <g id="bulb">
+            <circle r="23" fill="url(#light)"/>
+            <path d="M0-12v9" stroke="#5c3d2a" stroke-width="5" stroke-linecap="round"/>
+            <circle r="7" fill="#ffb451"/><circle r="5" fill="#fff5be"/>
+        </g>
+        <path id="shine" fill="#ffe4a8" d="M0-9Q1-1 7 0 1 1 0 9-1 1-7 0-1-1 0-9"/>
+        <g id="wire">
+            <path d="M0 17q210 82 420 0" stroke="#173f3e" stroke-width="4" fill="none"/>
+            <use href="#bulb" x="35" y="40"/><use href="#bulb" x="105" y="58"/>
+            <use href="#bulb" x="175" y="67"/><use href="#bulb" x="245" y="67"/>
+            <use href="#bulb" x="315" y="58"/><use href="#bulb" x="385" y="40"/>
+            <use href="#shine" x="62" y="73"/><use href="#shine" x="216" y="26"/>
+            <use href="#shine" x="370" y="84"/>
+        </g>
+    </defs>
+    <path fill="url(#air)" d="M0 0h1680v168H0z"/>
+    <use href="#wire"/><use href="#wire" x="420"/><use href="#wire" x="840"/><use href="#wire" x="1260"/>
+    <path fill="#86b6a2" d="M0 84q68-26 109 9 61-19 104 16 64-39 138-6 33-37 88-13 42-19 83 11 46-29 108 16 48-33 104-13 69-59 133-14 64-13 88 17 66-25 116 4 31-33 95-16 66-34 106-1 74-16 135 15 51-32 99-6 54-25 97-1 51-34 87-22v88H0z"/>
+    <path fill="url(#glow)" d="M0 117q65-39 126-7 66-21 102 20 37-36 79-21 66-12 106 8 57-43 135-2 41-12 68 8 78-30 135-11 60-39 106-6 45-20 83 6 75-13 123 12 98-47 161-1 67-62 139-11 47-16 99 3 47-38 95-7 57-26 123-9v70H0z"/>
+    <path fill="#fff4d6" d="M0 126Q83 95 153 127q63-12 97 12 93-42 171 0 67-54 137-7 69-13 142 6 54-18 87-7 74-40 143-3 49-15 96 10 74-30 149-6 51-29 118-9 124-22 198 15 51-51 111-11 45-11 78-5v46H0Z"/>
+</svg>

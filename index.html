@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#0b4656">
     <title>乾浔工作室 · Qianxun Games</title>
-    <meta name="description" content="乾浔是一间独立游戏工作室。沿着归燕的航迹，走进《四序令》的二十四节气，跟着《雪团大冒险》的节拍滑进星海。">
+    <meta name="description" content="乾浔是一间独立游戏工作室。走进《四序令》的二十四节气，跟着《雪团大冒险》的节拍滑进星海，再到《这单先出》的小街吃份早点。">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="preload" as="image" href="art/snow-crew.webp">
     <style>
@@ -44,7 +44,7 @@
         let arrivalLimit = setTimeout(arrive,14000)
     </script>
     <script defer src="site.js?v=clear2" onerror="document.addEventListener('DOMContentLoaded',arrive,{once:true})"></script>
-    <script defer src="film.js?v=star1"></script>
+    <script defer src="film.js?v=order1"></script>
     <script defer src="water.js?v=cinema1"></script>
     <script defer src="studio.js?v=cinema1"></script>
     <script defer src="weather.js?v=cinema1"></script>
@@ -59,10 +59,10 @@
   </g></svg>
         <i aria-hidden="true"></i>
     </div>
-    <link rel="stylesheet" href="fonts/index.css?v=cinema3">
+    <link rel="stylesheet" href="fonts/index.css?v=order1">
     <link rel="stylesheet" href="base.css?v=star1">
-    <link rel="stylesheet" href="film.css?v=cinema3">
-    <link rel="stylesheet" href="studio.css?v=cinema1">
+    <link rel="stylesheet" href="film.css?v=order1">
+    <link rel="stylesheet" href="studio.css?v=order2">
     <header>
         <a class="brand" href="#home" aria-label="乾浔工作室首页"><svg aria-hidden="true" viewBox="140 174 940 930"><use href="#qx-mark"/></svg><span lang="en">Qianxun Games</span></a>
         <nav id="navigation" aria-label="主导航">
@@ -127,6 +127,15 @@
                             <span>一颗雪球，<br>能滚进星空吗？</span>
                             <b>雪团大冒险</b>
                         </a>
+                        <a href="#order" aria-label="看这单先出">
+                            <svg viewBox="0 0 135 112" aria-hidden="true">
+                                <path d="M34 46h65l-6 42q-1 5-6 5H46q-5 0-6-5Zm-5-7q0-4 4-4h67q4 0 4 4v7H29Zm44-4 6-17 20-6m-18 23 4-12 16-5M40 79h53"/>
+                                <path d="M66 70c-22-1-14-22 2-16 15 5 12 17-2 16Zm-5-15q11 2 8 8l5 5M20 86H4m18 7h11m71 0h19M51 99h27"/>
+                                <path class="glow" d="M25 9q1 11 10 12-9 1-10 12-1-11-10-12 9-1 10-12Zm87 45q1 8 7 9-6 1-7 9-1-8-7-9 6-1 7-9Z"/>
+                            </svg>
+                            <span>一杯豆浆，<br>先给哪一桌？</span>
+                            <b>这单先出</b>
+                        </a>
                     </div>
                 </div>
             </section>
@@ -171,6 +180,25 @@
                     <div class="actions">
                         <a class="enter" href="snowball.html" aria-label="进入雪团大冒险">进入作品</a>
                         <button data-game="snowball" data-watch="trailer" class="play-film" aria-haspopup="dialog"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="m18 14 12 8-12 8Z"/></svg>宣传片</button>
+                    </div>
+                </div>
+                <a class="passage" href="#order" aria-label="向下看这单先出"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13.6 8 15 10 23 12C15 13.4 13.5 15.4 12 24C10.3 15.6 9 13.5 1 12C8.8 10.3 10.5 7.8 12 0Z"/></svg><span>这单先出</span></a>
+            </article>
+            <article id="order" class="work order-work">
+                <img class="wash" src="art/order-market.webp" alt="" fetchpriority="low">
+                <div class="exhibit" aria-hidden="true">
+                    <img src="art/order-stage.webp" width="1408" height="1028" alt="" fetchpriority="low">
+                    <svg class="steam" viewBox="0 0 88 84" aria-hidden="true">
+                        <path d="M14 80C43 58-1 53 21 28M44 76C72 53 22 35 49 5M68 82C93 61 52 48 75 24"/>
+                    </svg>
+                </div>
+                <div class="cover">
+                    <div class="edition"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13.6 8 15 10 23 12C15 13.4 13.5 15.4 12 24C10.3 15.6 9 13.5 1 12C8.8 10.3 10.5 7.8 12 0Z"/></svg>休闲益智</div>
+                    <h2><img src="art/order-logo.webp" width="1440" height="570" alt="这单先出" fetchpriority="low"></h2>
+                    <p>一杯豆浆，两张订单，先给哪桌？<br>跟着橘子猫，从早点摊忙到甜品店。</p>
+                    <div class="actions">
+                        <a class="enter" href="zhedanxianchu.html" aria-label="进入这单先出">进入作品</a>
+                        <button data-game="order" data-watch="trailer" class="play-film" aria-haspopup="dialog"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/><path d="m18 14 12 8-12 8Z"/></svg>宣传片</button>
                     </div>
                 </div>
             </article>
